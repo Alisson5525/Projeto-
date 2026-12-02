@@ -1,0 +1,19 @@
+{
+  "name": "solaris-tools",
+  "private": true,
+  "type": "module",
+  "description": "Ferramentas de validacao, build e preview do addon Solaris",
+  "scripts": {
+    "validate": "node validate.mjs",
+    "typecheck": "tsc -p jsconfig.json",
+    "build": "python3 -I build.py",
+    "check": "node validate.mjs --quiet && tsc -p jsconfig.json"
+  },
+  "devDependencies": {
+    "@minecraft/server": "2.8.0",
+    "@minecraft/server-ui": "2.0.0",
+    "molang": "2.0.1",
+    "three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}
