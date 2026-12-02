@@ -2,7 +2,7 @@ import { EquipmentSlot, GameMode } from '@minecraft/server';
 import { AIR_STATES, CLOUD_Y, FAST_STATES, FLY, LOOP_STATES, MACH2, PHYS, POW, ROLL_STATES, getSettings } from './config.js';
 import { blast, breakSphere, debrisColor, debrisKind, groundColor, isFragile, waveBreak } from './destruction.js';
 import { flashArea, later, particle, q, ringBurst, shake, shakeArea, sound } from './fx.js';
-import { setFly, sync } from './state.js';
+import { hitPulse, setFly, sync } from './state.js';
 import { dashTick } from './melee.js';
 import { flingTick, koTick } from './vigor.js';
 import { pushMobs } from './targets.js';
@@ -151,6 +151,7 @@ function softLand(player, st) {
 
 function heroLand(player, st, speed) {
   setFly(player, st, FLY.LANDHERO);
+  hitPulse(player, st, speed > 1.4 ? 3 : 2);
   const dim = player.dimension;
   const f = feet(player);
   const r = clamp(2 + speed * 2, 3, 9);

@@ -117,6 +117,12 @@ export function setPower(player, st, power) {
   sync(player, st, 'power', power);
 }
 
+/** Pulso de hit-stop no cliente: a animacao congela por um instante (nivel 0 a 3). */
+export function hitPulse(player, st, lvl) {
+  st.hitN = ((st.hitN || 0) + 1) % 15;
+  sync(player, st, 'hit', (st.hitN + 1) * 4 + Math.max(0, Math.min(3, lvl)));
+}
+
 export function setOn(player, st, on) {
   st.on = on;
   sync(player, st, 'on', on);

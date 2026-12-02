@@ -3,7 +3,7 @@ import { AIR_STATES, FLY, ITEM, POWER_ITEMS, POW, getSettings, intensityMul } fr
 import { blast, breakBlocks, debrisColor, debrisKind, groundColor, isBreakable, isFragile, spawnDebris, waveBreak, waveLine } from './destruction.js';
 import { startDive, stopAll, toggleFlight } from './flight.js';
 import { actionbar, flash, flashArea, later, particle, q, ringBurst, shake, shakeArea, sound } from './fx.js';
-import { setFly, setOn, setPower, sync } from './state.js';
+import { hitPulse, setFly, setOn, setPower, sync } from './state.js';
 import { canHit, hurt, nearby, pushMobs } from './targets.js';
 import { grabTick, launchProjectile, markFrozen, shatter, throwTick, updateProjectiles } from './combat.js';
 import { updateMelee } from './melee.js';
@@ -731,6 +731,7 @@ function novaChargeTick(player, st, tick) {
 }
 
 function novaRelease(player, st, tick) {
+  hitPulse(player, st, 3);
   const dim = player.dimension;
   const c = V.add(player.location, { x: 0, y: 1, z: 0 });
   st.novaReadyAt = tick + 20 * 12;
@@ -795,6 +796,7 @@ function releasePunch(player, st) {
 function punchImpact(player, st) {
   const c = st.punchCharge || 0.3;
   sync(player, st, 'charge', 0);
+  hitPulse(player, st, c > 0.6 ? 3 : 2);
   const dim = player.dimension;
   const origin = player.getHeadLocation();
   const dir = player.getViewDirection();
@@ -876,6 +878,7 @@ function punchImpact(player, st) {
 // ---------------------------------------------------------------- palma trovao e pancada no chao
 
 function clapImpact(player, st) {
+  hitPulse(player, st, 2);
   const dim = player.dimension;
   const look = player.getViewDirection();
   const { fwd } = V.basis(look);
@@ -908,6 +911,7 @@ function clapImpact(player, st) {
 }
 
 function slamImpact(player, st) {
+  hitPulse(player, st, 3);
   const dim = player.dimension;
   const look = player.getViewDirection();
   const { fwd } = V.basis(look);

@@ -4,7 +4,7 @@ import { EntityDamageCause, system } from '@minecraft/server';
 import { AIR_STATES, FLY, POW, getSettings } from './config.js';
 import { blast, breakSphere, groundColor, isFragile } from './destruction.js';
 import { flashArea, particle, q, ringBurst, shake, shakeArea, sound } from './fx.js';
-import { setFly, setPower, sync } from './state.js';
+import { hitPulse, setFly, setPower } from './state.js';
 import { canHit, hurt, pushMobs } from './targets.js';
 import { canGrab, launchProjectile, shatter, startGrab } from './combat.js';
 import { V, clamp } from './vec.js';
@@ -192,9 +192,8 @@ function impact(o, tick) {
   const dim = player.dimension;
   const look = player.getViewDirection();
   const fwd = V.norm({ x: look.x, y: 0, z: look.z });
-  // pulso de hit-stop no cliente (contador * 4 + nivel)
-  st.hitN = ((st.hitN || 0) + 1) % 15;
-  if (!o.whiff) sync(player, st, 'hit', (st.hitN + 1) * 4 + mv.lvl);
+  // pulso de hit-stop no cliente (a animacao congela no impacto)
+  if (!o.whiff) hitPulse(player, st, mv.lvl);
   if (o.whiff) {
     const p = V.add(player.getHeadLocation(), V.add(V.mul(look, 1.6), { x: 0, y: -0.35, z: 0 }));
     particle(dim, 'superman:punch_wave', p, { dir: look, power: 0.15 + mv.lvl * 0.12 });
