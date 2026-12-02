@@ -7,6 +7,7 @@ import { setFly, setOn, setPower, sync } from './state.js';
 import { canHit, hurt, nearby, pushMobs } from './targets.js';
 import { grabTick, launchProjectile, markFrozen, shatter, throwTick, updateProjectiles } from './combat.js';
 import { updateMelee } from './melee.js';
+import { boulderThrowTick, canRip, dropBoulder, liftTick, ripBoulder, updateBoulders } from './boulder.js';
 import { openSettings } from './ui.js';
 import { V } from './vec.js';
 
@@ -94,7 +95,7 @@ export function onItemUse(player, st, id, tick) {
   }
   if (st.power === POW.TRANSFORM || st.power === POW.DETRANSFORM) return;
   if (st.power === POW.NOVA_CHARGE || st.power === POW.NOVA) return; // o supremo nao pode ser interrompido
-  if (st.power === POW.GRAB || st.power === POW.THROW) return;      // maos ocupadas
+  if (st.power === POW.GRAB || st.power === POW.THROW || st.power === POW.LIFT) return; // maos ocupadas
   switch (id) {
     case ITEM.FLIGHT:
       toggleFlight(player, st);
@@ -155,6 +156,7 @@ function startTransform(player, st) {
 }
 
 function startDetransform(player, st) {
+  dropBoulder(player, st);
   stopAll(player, st);
   setPower(player, st, POW.DETRANSFORM);
 }
@@ -927,9 +929,15 @@ function slamImpact(player, st) {
 
 /** Super forca: socos quebram blocos instantaneamente. */
 export function onBlockPunch(player, st, block) {
-  if (!st.on || !getSettings().punchBreak) return;
+  if (!st.on) return;
   const hand = mainhand(player);
   if (hand && !hand.startsWith('superman:')) return;
+  // agachado: arranca uma rocha do chao para arremessar
+  if (player.isSneaking && st.power === POW.NONE && !st.boulder && canRip(player, block)) {
+    ripBoulder(player, st, block, system.currentTick);
+    return;
+  }
+  if (!getSettings().punchBreak) return;
   try {
     const mode = player.getGameMode();
     if (mode === GameMode.Creative || mode === GameMode.Adventure) return;
@@ -951,6 +959,7 @@ export function updatePowers(player, st, inp, tick) {
     lastGlobalTick = tick;
     updateMelee(tick);
     updateProjectiles(tick);
+    updateBoulders(tick);
   }
   if (st.power === POW.NONE) return;
   st.powTicks++;
@@ -993,7 +1002,11 @@ export function updatePowers(player, st, inp, tick) {
       grabTick(player, st, tick);
       break;
     case POW.THROW:
-      throwTick(player, st, tick);
+      if (st.boulder) boulderThrowTick(player, st, tick);
+      else throwTick(player, st, tick);
+      break;
+    case POW.LIFT:
+      liftTick(player, st, tick);
       break;
     case POW.NOVA:
       if (st.powTicks === 2) novaRelease(player, st, tick);

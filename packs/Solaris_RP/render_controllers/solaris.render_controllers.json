@@ -1,0 +1,30 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.solaris.boulder": {
+   "arrays": {
+    "textures": {
+     "Array.mats": [
+      "Texture.stone",
+      "Texture.dirt",
+      "Texture.sand",
+      "Texture.cobble",
+      "Texture.deepslate",
+      "Texture.netherrack",
+      "Texture.end_stone",
+      "Texture.snow"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.mats[q.property('solaris:mat')]"
+   ]
+  }
+ }
+}

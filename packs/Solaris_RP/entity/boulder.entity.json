@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "solaris:boulder",
+      "materials": { "default": "entity_alphatest" },
+      "textures": {
+        "stone": "textures/blocks/stone",
+        "dirt": "textures/blocks/dirt",
+        "sand": "textures/blocks/sand",
+        "cobble": "textures/blocks/cobblestone",
+        "deepslate": "textures/blocks/deepslate/deepslate",
+        "netherrack": "textures/blocks/netherrack",
+        "end_stone": "textures/blocks/end_stone",
+        "snow": "textures/blocks/snow"
+      },
+      "geometry": { "default": "geometry.solaris.boulder" },
+      "scripts": {
+        "scale": "1.0",
+        "animate": ["spin"]
+      },
+      "animations": { "spin": "animation.solaris.boulder.spin" },
+      "render_controllers": ["controller.render.solaris.boulder"]
+    }
+  }
+}

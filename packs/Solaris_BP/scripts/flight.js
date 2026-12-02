@@ -517,7 +517,7 @@ function airTick(player, st, inp, onGround, jumpEdge, tick) {
   const look = player.getViewDirection();
   const { fwd, right } = V.basis(look);
   // segurando um inimigo, o agachar nao faz descer (soltar o agachar e o arremesso)
-  const vert = inp.jump ? 1 : inp.sneak && st.power !== POW.GRAB ? -1 : 0;
+  const vert = inp.jump ? 1 : inp.sneak && st.power !== POW.GRAB && st.power !== POW.LIFT ? -1 : 0;
   let target;
   let acc;
   // visao de calor, sopro e o supremo sao usados pairando: o heroi freia e fica em pe no ar

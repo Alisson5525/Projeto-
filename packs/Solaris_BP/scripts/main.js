@@ -6,6 +6,7 @@ import { actionbar } from './fx.js';
 import { resetFlight, updateFlight } from './flight.js';
 import { POWER_NAMES, giveItems, maintainEffects, onBlockPunch, onItemUse, restore, updatePowers } from './powers.js';
 import { clearMelee, onMeleeHit, onSwing } from './melee.js';
+import { dropBoulder } from './boulder.js';
 import { dropState, getState, setFly, setPower, sync } from './state.js';
 import { V, sign0 } from './vec.js';
 
@@ -179,6 +180,7 @@ world.afterEvents.entityDie.subscribe((ev) => {
   const st = getState(e);
   st.vel = V.zero();
   clearMelee(st);
+  dropBoulder(e, st);
   try {
     setFly(e, st, FLY.NONE);
     setPower(e, st, POW.NONE);
@@ -188,6 +190,8 @@ world.afterEvents.entityDie.subscribe((ev) => {
 world.afterEvents.playerDimensionChange.subscribe((ev) => {
   const st = getState(ev.player);
   try { resetFlight(ev.player, st); } catch (e) { /* */ }
+  dropBoulder(ev.player, st);
+  clearMelee(st);
 });
 
 world.beforeEvents.playerLeave.subscribe((ev) => {

@@ -1,0 +1,17 @@
+{
+ "format_version": "1.10.0",
+ "animations": {
+  "animation.solaris.boulder.spin": {
+   "loop": true,
+   "bones": {
+    "rock": {
+     "rotation": [
+      "q.property('solaris:state') == 2 ? q.life_time * 420.0 : math.sin(q.life_time * 2600.0) * 1.5",
+      "q.property('solaris:state') == 2 ? q.life_time * 150.0 : 0.0",
+      "q.property('solaris:state') == 1 ? math.sin(q.life_time * 3100.0) * 1.5 : 0.0"
+     ]
+    }
+   }
+  }
+ }
+}

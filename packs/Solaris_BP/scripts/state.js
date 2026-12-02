@@ -76,6 +76,7 @@ export function getState(player) {
       moveGap: 0,
       hits: 0,
       lastImpactTick: -100,
+      boulder: undefined,
     };
     states.set(player.id, st);
   }

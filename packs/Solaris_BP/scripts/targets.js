@@ -13,6 +13,7 @@ const NEVER = new Set([
   'minecraft:agent', 'minecraft:npc', 'minecraft:ender_crystal', 'minecraft:eye_of_ender_signal', 'minecraft:splash_potion',
   'minecraft:lingering_potion', 'minecraft:xp_bottle', 'minecraft:shulker_bullet', 'minecraft:llama_spit',
   'minecraft:wither_skull', 'minecraft:wither_skull_dangerous', 'minecraft:dragon_fireball', 'minecraft:evocation_fang',
+  'solaris:boulder',
 ]);
 
 // Criaturas amigaveis protegidas por padrao
