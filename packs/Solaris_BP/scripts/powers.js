@@ -5,14 +5,15 @@ import { startDive, stopAll, toggleFlight } from './flight.js';
 import { actionbar, flash, flashArea, later, particle, q, ringBurst, shake, shakeArea, sound } from './fx.js';
 import { setFly, setOn, setPower, sync } from './state.js';
 import { canHit, hurt, nearby, pushMobs } from './targets.js';
-import { canGrab, grabTick, launchProjectile, markFrozen, shatter, startGrab, throwTick, updateProjectiles } from './combat.js';
+import { grabTick, launchProjectile, markFrozen, shatter, throwTick, updateProjectiles } from './combat.js';
+import { updateMelee } from './melee.js';
 import { openSettings } from './ui.js';
 import { V } from './vec.js';
 
 const UP = { x: 0, y: 1, z: 0 };
 
 const EFFECTS = [
-  ['strength', 5], ['regeneration', 2], ['fire_resistance', 0], ['water_breathing', 0],
+  ['strength', 2], ['regeneration', 2], ['fire_resistance', 0], ['water_breathing', 0],
   ['jump_boost', 2], ['saturation', 0], ['haste', 2],
 ];
 
@@ -922,118 +923,7 @@ function slamImpact(player, st) {
   } catch (e) { /* */ }
 }
 
-// ---------------------------------------------------------------- combos corpo a corpo
-
-// Sequencias de golpes: no chao (6) e no ar (3). k = empurrao, up = vertical, t = duracao (ticks)
-const GROUND_COMBO = [
-  { pow: POW.COMBO1, k: 2.2, up: 0.35, t: 7, name: 'Jab' },
-  { pow: POW.COMBO2, k: 2.8, up: 0.45, t: 7, name: 'Direto' },
-  { pow: POW.COMBO4, k: 2.6, up: 0.5, t: 8, side: true, name: 'Gancho' },
-  { pow: POW.COMBO3, k: 1.0, up: 2.0, t: 10, name: 'Uppercut' },
-  { pow: POW.COMBO5, k: 4.0, up: 0.7, t: 12, side: true, wave: true, name: 'Chute giratório' },
-  { pow: POW.COMBO6, k: 6.0, up: 1.2, t: 17, finisher: true, name: 'GOLPE FINAL' },
-];
-const AIR_COMBO = [
-  { pow: POW.AIR1, k: 3.2, up: 0.5, t: 8, dash: true, name: 'Soco aéreo' },
-  { pow: POW.AIR2, k: 3.8, up: 0.6, t: 11, side: true, wave: true, name: 'Chute tornado' },
-  { pow: POW.AIR3, k: 0.6, up: -3.2, t: 12, spike: true, name: 'MARTELO' },
-];
-
-const spikes = [];
-
-export function onMeleeHit(player, st, target, tick) {
-  if (!st.on) return;
-  // agachado + bater = agarrar (soltar o agachar arremessa)
-  const free = st.power === POW.NONE || (st.power >= POW.COMBO1 && st.power <= POW.AIR3);
-  if (player.isSneaking && free && canGrab(player, target)) {
-    startGrab(player, st, target, tick);
-    return;
-  }
-  if (st.power === POW.GRAB || st.power === POW.THROW) return;
-  const shattered = shatter(player, target, tick);
-  const inAir = AIR_STATES.has(st.fly);
-  const list = inAir ? AIR_COMBO : GROUND_COMBO;
-  const isCombo = st.power >= POW.COMBO1 && st.power <= POW.AIR3;
-  const busy = st.power !== POW.NONE && !isCombo;
-  st.combo = tick - st.lastHitTick < 26 && st.comboAir === inAir ? (st.combo % list.length) + 1 : 1;
-  st.comboAir = inAir;
-  st.lastHitTick = tick;
-  st.combatUntil = tick + 90;
-  const mv = list[st.combo - 1];
-  st.lastMove = mv.name;
-  if (!busy) {
-    setPower(player, st, mv.pow);
-    st.powerTimeout = tick + mv.t;
-  }
-  const dim = player.dimension;
-  // outros jogadores so recebem os efeitos extras se a opcao estiver ligada
-  if (target.typeId === 'minecraft:player' && !getSettings().hurtPlayers) return;
-  try {
-    const rel = V.sub(target.location, player.location);
-    const h = V.norm({ x: rel.x, y: 0, z: rel.z });
-    const d = mv.side ? V.norm(V.add(V.mul(h, 0.5), V.mul({ x: -h.z, y: 0, z: h.x }, 0.9))) : h;
-    target.applyKnockback({ x: d.x * mv.k, z: d.z * mv.k }, mv.up);
-    const hp = V.add(target.location, { x: 0, y: 1, z: 0 });
-    particle(dim, 'superman:punch_impact', hp);
-    particle(dim, 'superman:impact_flash', hp, { radius: 0.8 + st.combo * 0.25 });
-    particle(dim, 'superman:sparks', hp, { count: 4 + st.combo * 2 });
-    if (shattered) st.lastMove = 'ESTILHAÇAR';
-    sound(dim, 'game.player.attack.strong', hp, 1, 0.65 + st.combo * 0.08);
-    shake(player, 0.08 + st.combo * 0.05, 0.2);
-    if (mv.wave) {
-      particle(dim, 'superman:shockwave', hp, { radius: 4, color: { r: 1, g: 0.9, b: 0.7 } });
-      sound(dim, 'mace.smash_air', hp, 1, 1.1);
-    }
-    if (mv.pow === POW.COMBO3) {
-      sound(dim, 'mace.smash_air', hp, 1, 1);
-      particle(dim, 'superman:sonic_boom', hp, { dir: { x: h.x * 0.3, y: 0.95, z: h.z * 0.3 }, radius: 1.6 });
-    }
-    if (mv.finisher) {
-      hurt(player, target, 30);
-      particle(dim, 'superman:sonic_boom', hp, { dir: h, radius: 3 });
-      particle(dim, 'superman:impact_flash', hp, { radius: 3 });
-      ringBurst(dim, V.add(target.location, { x: 0, y: 0.1, z: 0 }), [5, 8, 11], { r: 1, g: 0.95, b: 0.85 }, 2);
-      particle(dim, 'superman:debris_burst', target.location, { color: groundColor(dim, V.add(target.location, { x: 0, y: 0.6, z: 0 })) });
-      sound(dim, 'mob.warden.sonic_boom', hp, 1, 1.2);
-      sound(dim, 'random.explode', hp, 0.6, 1.3);
-      shakeArea(dim, hp, 16, 0.6, 0.4);
-      pushMobs(player, hp, 5, 2.5, 0.6, 8, target.id);
-      // o golpe final transforma o inimigo num projetil que se espatifa no que encontrar
-      launchProjectile(player, target, V.norm({ x: h.x, y: 0.35, z: h.z }), 3, tick);
-    }
-    if (mv.dash) st.vel = V.add(st.vel, V.mul(V.norm(rel), 0.9));
-    if (mv.spike) {
-      hurt(player, target, 18);
-      spikes.push({ e: target, from: tick + 2, until: tick + 40, player });
-      sound(dim, 'mace.heavy_smash_ground', hp, 0.8, 1.4);
-    }
-  } catch (e) { /* alvo invalido */ }
-}
-
-/** Inimigos cravados pelo martelo aereo abrem cratera ao bater no chao. */
-function updateSpikes(tick) {
-  for (let i = spikes.length - 1; i >= 0; i--) {
-    const sp = spikes[i];
-    let done = tick > sp.until;
-    try {
-      if (!done && tick >= sp.from && sp.e.isOnGround) {
-        const dim = sp.e.dimension;
-        const l = sp.e.location;
-        blast(dim, { x: l.x, y: l.y - 0.4, z: l.z }, 2.4, sp.player);
-        particle(dim, 'superman:shockwave', V.add(l, { x: 0, y: 0.1, z: 0 }), { radius: 7, color: { r: 1, g: 1, b: 1 } });
-        particle(dim, 'superman:dust_ring', V.add(l, { x: 0, y: 0.1, z: 0 }), { radius: 3, color: groundColor(dim, V.add(l, { x: 0, y: 0.6, z: 0 })) });
-        particle(dim, 'superman:ground_crack', { x: l.x, y: Math.floor(l.y) + 0.06, z: l.z }, { radius: 3 });
-        sound(dim, 'mace.heavy_smash_ground', l, 1.6, 0.8);
-        shakeArea(dim, l, 20, 0.6, 0.5);
-        hurt(sp.player, sp.e, 12);
-        done = true;
-      }
-    } catch (e) {
-      done = true;
-    }
-    if (done) spikes.splice(i, 1);
-  }
-}
+// ---------------------------------------------------------------- super forca
 
 /** Super forca: socos quebram blocos instantaneamente. */
 export function onBlockPunch(player, st, block) {
@@ -1054,12 +944,12 @@ export function onBlockPunch(player, st, block) {
 
 // ---------------------------------------------------------------- tick dos poderes
 
-let lastSpikeTick = -1;
+let lastGlobalTick = -1;
 
 export function updatePowers(player, st, inp, tick) {
-  if (lastSpikeTick !== tick) {
-    lastSpikeTick = tick;
-    updateSpikes(tick);
+  if (lastGlobalTick !== tick) {
+    lastGlobalTick = tick;
+    updateMelee(tick);
     updateProjectiles(tick);
   }
   if (st.power === POW.NONE) return;

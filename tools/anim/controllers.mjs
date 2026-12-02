@@ -144,10 +144,34 @@ function baseController() {
   };
 }
 
+// primeira pessoa: um estado por poder que mexe o braco
+const FP = [
+  ['charge', 'v.sm_pow == 5'], ['punch', 'v.sm_pow == 6'], ['clap', 'v.sm_pow == 7'], ['slam', 'v.sm_pow == 8'],
+  ['combo1', 'v.sm_pow == 9'], ['combo2', 'v.sm_pow == 10'], ['combo3', 'v.sm_pow == 11'], ['combo4', 'v.sm_pow == 12'],
+  ['combo5', 'v.sm_pow == 13'], ['combo6', 'v.sm_pow == 14'], ['air1', 'v.sm_pow == 15'], ['air2', 'v.sm_pow == 16'],
+  ['air3', 'v.sm_pow == 17'], ['nova_charge', 'v.sm_pow == 18'], ['nova_release', 'v.sm_pow == 19'], ['grab', 'v.sm_pow == 20'],
+  ['throw', 'v.sm_pow == 21'], ['hurt', 'v.sm_pow == 22 || v.sm_pow == 23'], ['block', 'v.sm_pow == 27'], ['lift', 'v.sm_pow == 28'],
+  ['dash', 'v.sm_pow == 29'], ['catch', 'v.sm_pow == 31'], ['heat', 'v.sm_pow == 3'],
+  ['fast', '(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0'],
+];
+
+function firstPersonController() {
+  const states = { none: { transitions: FP.map(([n, c]) => ({ [n]: c })), blend_transition: 0.05 } };
+  for (const [n, c] of FP) {
+    states[n] = {
+      animations: [`sm.fp.${n}`],
+      transitions: [{ none: `!(${c})` }, ...FP.filter(([m]) => m !== n).map(([m, cc]) => ({ [m]: cc }))],
+      blend_transition: n === 'punch' || n === 'throw' ? 0.06 : 0.12,
+    };
+  }
+  return { initial_state: 'none', states };
+}
+
 export function buildControllers(existing) {
   const out = { ...existing };
   out['controller.animation.superman.base'] = baseController();
   out['controller.animation.superman.move'] = moveController();
   out['controller.animation.superman.power'] = powerController();
+  out['controller.animation.superman.first_person'] = firstPersonController();
   return out;
 }

@@ -4279,9 +4279,73 @@
               "punch": "v.sm_pow == 6"
             },
             {
-              "fast": "v.sm_fly == 5 || v.sm_fly == 6"
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
             }
-          ]
+          ],
+          "blend_transition": 0.05
         },
         "charge": {
           "animations": [
@@ -4289,13 +4353,79 @@
           ],
           "transitions": [
             {
+              "none": "!(v.sm_pow == 5)"
+            },
+            {
               "punch": "v.sm_pow == 6"
             },
             {
-              "none": "v.sm_pow != 5"
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
             }
           ],
-          "blend_transition": 0.15
+          "blend_transition": 0.12
         },
         "punch": {
           "animations": [
@@ -4303,13 +4433,1759 @@
           ],
           "transitions": [
             {
+              "none": "!(v.sm_pow == 6)"
+            },
+            {
               "charge": "v.sm_pow == 5"
             },
             {
-              "none": "q.all_animations_finished"
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
             }
           ],
-          "blend_transition": 0.05
+          "blend_transition": 0.06
+        },
+        "clap": {
+          "animations": [
+            "sm.fp.clap"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 7)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "slam": {
+          "animations": [
+            "sm.fp.slam"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 8)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "combo1": {
+          "animations": [
+            "sm.fp.combo1"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 9)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "combo2": {
+          "animations": [
+            "sm.fp.combo2"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 10)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "combo3": {
+          "animations": [
+            "sm.fp.combo3"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 11)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "combo4": {
+          "animations": [
+            "sm.fp.combo4"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 12)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "combo5": {
+          "animations": [
+            "sm.fp.combo5"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 13)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "combo6": {
+          "animations": [
+            "sm.fp.combo6"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 14)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "air1": {
+          "animations": [
+            "sm.fp.air1"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 15)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "air2": {
+          "animations": [
+            "sm.fp.air2"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 16)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "air3": {
+          "animations": [
+            "sm.fp.air3"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 17)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "nova_charge": {
+          "animations": [
+            "sm.fp.nova_charge"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 18)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "nova_release": {
+          "animations": [
+            "sm.fp.nova_release"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 19)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "grab": {
+          "animations": [
+            "sm.fp.grab"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 20)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "throw": {
+          "animations": [
+            "sm.fp.throw"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 21)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.06
+        },
+        "hurt": {
+          "animations": [
+            "sm.fp.hurt"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 22 || v.sm_pow == 23)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "block": {
+          "animations": [
+            "sm.fp.block"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 27)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "lift": {
+          "animations": [
+            "sm.fp.lift"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 28)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "dash": {
+          "animations": [
+            "sm.fp.dash"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 29)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "catch": {
+          "animations": [
+            "sm.fp.catch"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 31)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "heat": "v.sm_pow == 3"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "heat": {
+          "animations": [
+            "sm.fp.heat"
+          ],
+          "transitions": [
+            {
+              "none": "!(v.sm_pow == 3)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "fast": "(v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0"
+            }
+          ],
+          "blend_transition": 0.12
         },
         "fast": {
           "animations": [
@@ -4317,10 +6193,79 @@
           ],
           "transitions": [
             {
-              "none": "v.sm_fly != 5 && v.sm_fly != 6"
+              "none": "!((v.sm_fly == 5 || v.sm_fly == 6) && v.sm_pow == 0)"
+            },
+            {
+              "charge": "v.sm_pow == 5"
+            },
+            {
+              "punch": "v.sm_pow == 6"
+            },
+            {
+              "clap": "v.sm_pow == 7"
+            },
+            {
+              "slam": "v.sm_pow == 8"
+            },
+            {
+              "combo1": "v.sm_pow == 9"
+            },
+            {
+              "combo2": "v.sm_pow == 10"
+            },
+            {
+              "combo3": "v.sm_pow == 11"
+            },
+            {
+              "combo4": "v.sm_pow == 12"
+            },
+            {
+              "combo5": "v.sm_pow == 13"
+            },
+            {
+              "combo6": "v.sm_pow == 14"
+            },
+            {
+              "air1": "v.sm_pow == 15"
+            },
+            {
+              "air2": "v.sm_pow == 16"
+            },
+            {
+              "air3": "v.sm_pow == 17"
+            },
+            {
+              "nova_charge": "v.sm_pow == 18"
+            },
+            {
+              "nova_release": "v.sm_pow == 19"
+            },
+            {
+              "grab": "v.sm_pow == 20"
+            },
+            {
+              "throw": "v.sm_pow == 21"
+            },
+            {
+              "hurt": "v.sm_pow == 22 || v.sm_pow == 23"
+            },
+            {
+              "block": "v.sm_pow == 27"
+            },
+            {
+              "lift": "v.sm_pow == 28"
+            },
+            {
+              "dash": "v.sm_pow == 29"
+            },
+            {
+              "catch": "v.sm_pow == 31"
+            },
+            {
+              "heat": "v.sm_pow == 3"
             }
           ],
-          "blend_transition": 0.2
+          "blend_transition": 0.12
         }
       }
     }

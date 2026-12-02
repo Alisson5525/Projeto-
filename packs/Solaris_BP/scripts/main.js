@@ -1,10 +1,11 @@
 // Solaris - Heroi Voador: ponto de entrada dos scripts (servidor).
-import { ButtonState, InputButton, system, world } from '@minecraft/server';
+import { ButtonState, EntitySwingSource, InputButton, system, world } from '@minecraft/server';
 import { FLY, ITEM, POW, getSettings } from './config.js';
 import { processDestruction } from './destruction.js';
 import { actionbar } from './fx.js';
 import { resetFlight, updateFlight } from './flight.js';
-import { POWER_NAMES, giveItems, maintainEffects, onBlockPunch, onItemUse, onMeleeHit, restore, updatePowers } from './powers.js';
+import { POWER_NAMES, giveItems, maintainEffects, onBlockPunch, onItemUse, restore, updatePowers } from './powers.js';
+import { clearMelee, onMeleeHit, onSwing } from './melee.js';
 import { dropState, getState, setFly, setPower, sync } from './state.js';
 import { V, sign0 } from './vec.js';
 
@@ -39,9 +40,9 @@ function readInput(player) {
 function hud(player, st, tick) {
   if (!getSettings().hud || tick % 4 !== 0) return;
   // combo em andamento tem prioridade
-  if (st.on && tick - st.lastHitTick < 30 && st.combo > 0) {
-    const big = st.combo >= 4 ? '§c§l' : '§e§l';
-    actionbar(player, `§6§lSOLARIS§r §8| ${big}COMBO x${st.combo}§r §8| §f${st.lastMove}`);
+  if (st.on && tick - st.lastImpactTick < 40 && st.hits > 0) {
+    const big = st.hits >= 6 ? '§c§l' : st.hits >= 3 ? '§6§l' : '§e§l';
+    actionbar(player, `§6§lSOLARIS§r §8| ${big}COMBO x${st.hits}§r §8| §f${st.lastMove}`);
     return;
   }
   let name = POWER_NAMES[st.power];
@@ -131,6 +132,12 @@ world.afterEvents.entityHitEntity.subscribe((ev) => {
   if (st.on) onMeleeHit(p, st, ev.hitEntity, system.currentTick);
 });
 
+// balanco de ataque (mesmo no vazio): investida ate o alvo ou golpe no ar
+world.afterEvents.playerSwingStart.subscribe((ev) => {
+  const st = getState(ev.player);
+  if (st.on) onSwing(ev.player, st, system.currentTick);
+}, { swingSource: EntitySwingSource.Attack });
+
 world.afterEvents.entityHitBlock.subscribe((ev) => {
   const p = ev.damagingEntity;
   if (p?.typeId !== 'minecraft:player') return;
@@ -144,6 +151,7 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
   st.sent = {};
   let wasOn = false;
   try { wasOn = player.getDynamicProperty('superman:on') === true; } catch (e) { /* */ }
+  clearMelee(st);
   setFly(player, st, FLY.NONE);
   setPower(player, st, POW.NONE);
   sync(player, st, 'fly', FLY.NONE);
@@ -170,6 +178,7 @@ world.afterEvents.entityDie.subscribe((ev) => {
   if (e?.typeId !== 'minecraft:player') return;
   const st = getState(e);
   st.vel = V.zero();
+  clearMelee(st);
   try {
     setFly(e, st, FLY.NONE);
     setPower(e, st, POW.NONE);

@@ -68,6 +68,14 @@ export function getState(player) {
       grab: undefined,
       heatPower: 0,
       heatPrev: undefined,
+      hitN: 0,
+      dash: undefined,
+      swingTick: -100,
+      lastClickHit: -100,
+      moveStart: -100,
+      moveGap: 0,
+      hits: 0,
+      lastImpactTick: -100,
     };
     states.set(player.id, st);
   }

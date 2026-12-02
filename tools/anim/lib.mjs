@@ -96,7 +96,10 @@ function lerpPose(a, b, t) {
 function resolve(p) {
   const out = {};
   const hip = p.hip || {};
-  for (const k of VEC_BONES) if (p[k]) out[BONE[k]] = { r: p[k] };
+  for (const k of VEC_BONES) {
+    if (p[k]) out[BONE[k]] = { r: p[k] };
+    if (p[k + 'P']) out[BONE[k]] = { ...(out[BONE[k]] || {}), p: p[k + 'P'] };
+  }
   // deslocamento do corpo inteiro (sm_yaw): frente = -z, direita = -x (Bedrock espelha X)
   if (p.hip) out[BONE.root] = { ...(out[BONE.root] || {}), p: [-(hip.side || 0), -(hip.drop || 0) + (hip.rise || 0), -(hip.fwd || 0)] };
   if (p.rFoot) { const r = legIK(1, hip, p.rFoot); out.rightLeg = { r: addv(r.leg, p.rLegAdd) }; out.rightShin = { r: addv(r.shin, p.rShinAdd) }; }

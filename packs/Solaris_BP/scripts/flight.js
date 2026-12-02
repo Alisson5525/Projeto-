@@ -3,6 +3,7 @@ import { AIR_STATES, CLOUD_Y, FAST_STATES, FLY, LOOP_STATES, MACH2, PHYS, POW, R
 import { blast, breakSphere, debrisColor, debrisKind, groundColor, isFragile, waveBreak } from './destruction.js';
 import { flashArea, later, particle, q, ringBurst, shake, shakeArea, sound } from './fx.js';
 import { setFly, sync } from './state.js';
+import { dashTick } from './melee.js';
 import { pushMobs } from './targets.js';
 import { V, clamp } from './vec.js';
 
@@ -364,6 +365,16 @@ export function updateFlight(player, st, inp, tick) {
   try { creativeFly = player.isFlying; } catch (e) { /* */ }
   if (creativeFly || flightBlocked(player)) {
     if (st.fly !== FLY.NONE) resetFlight(player, st);
+    st.dash = undefined;
+    return;
+  }
+
+  // investida ate um alvo: o movimento e todo dela enquanto durar
+  if (st.dash) {
+    const v = dashTick(player, st, tick);
+    st.vel = v;
+    applyVel(player, { x: v.x * st.gain, y: v.y, z: v.z * st.gain });
+    effect(player, 'slow_falling', 10, 0);
     return;
   }
 
