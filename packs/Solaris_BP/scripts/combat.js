@@ -8,7 +8,7 @@ import { canHit, hurt, nearby } from './targets.js';
 import { V, clamp } from './vec.js';
 
 // grandes demais para agarrar
-const NO_GRAB = new Set(['minecraft:ender_dragon', 'minecraft:wither', 'minecraft:elder_guardian', 'minecraft:ghast', 'minecraft:happy_ghast']);
+const NO_GRAB = new Set(['minecraft:ender_dragon', 'minecraft:wither', 'minecraft:elder_guardian', 'minecraft:ghast', 'minecraft:happy_ghast', 'solaris:eclipse', 'solaris:meteor']);
 const ICE_RE = /^minecraft:(ice|packed_ice|blue_ice)$/;
 
 const center = (e) => V.add(e.location, { x: 0, y: 0.9, z: 0 });
@@ -67,6 +67,7 @@ const flying = [];
  * quando bate no chao ou numa parede.
  */
 export function launchProjectile(player, e, dir, power, tick) {
+  if (e.typeId === 'solaris:eclipse') return; // o rival reage sozinho (arremessado pelo proprio cerebro)
   try {
     const h = Math.hypot(dir.x, dir.z) > 0.05 ? V.norm({ x: dir.x, y: 0, z: dir.z }) : { x: 0, y: 0, z: 0 };
     const horiz = 2.5 + power * 2;

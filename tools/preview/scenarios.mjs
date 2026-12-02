@@ -16,7 +16,11 @@ const pw = (id, len, extra = on, more = []) => ({ dur: len + 0.9, views: ['three
   timeline: [[0, extra], [0.3, { props: P({ power: id }) }], [0.3 + len, { props: P({ power: 0 }) }], ...more] });
 const mv = (seq, dur, base = on) => ({ dur, views: ['three', 'side'], group: 'move', timeline: [[0, base], ...seq] });
 
+const ECL = { geo: 'models/entity/superman.geo.json', id: 'geometry.superman', tex: 'textures/entity/eclipse/eclipse', glow: 'textures/entity/eclipse/eclipse_glow' };
+
 export default {
+  eclipse_rest: { dur: 0.05, views: ['front', 'three', 'back'], model: ECL, timeline: [[0, { props: P({ on: true }) }]] },
+  eclipse_taunt: { dur: 2.4, views: ['three'], model: ECL, timeline: [[0, airFight], [0.1, { props: P({ power: 30 }) }]] },
   heat: pw(3, 1.6, on, [[0.6, { props: P({ charge: 0.6 }) }], [1.2, { props: P({ charge: 1 }) }]]),
   freeze: pw(4, 1.6),
   charge_punch: { dur: 2.6, views: ['three', 'side'], group: 'pow', timeline: [[0, on], [0.2, { props: P({ power: 5 }) }], [0.6, { props: P({ charge: 0.5 }) }], [1.1, { props: P({ charge: 1 }) }], [1.5, { props: P({ power: 6, charge: 0 }) }], [2.2, { props: P({ power: 0 }) }]] },

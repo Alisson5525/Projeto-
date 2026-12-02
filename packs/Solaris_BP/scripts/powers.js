@@ -7,8 +7,11 @@ import { setFly, setOn, setPower, sync } from './state.js';
 import { canHit, hurt, nearby, pushMobs } from './targets.js';
 import { grabTick, launchProjectile, markFrozen, shatter, throwTick, updateProjectiles } from './combat.js';
 import { updateMelee } from './melee.js';
+import { heroBusy } from './vigor.js';
 import { boulderThrowTick, canRip, dropBoulder, liftTick, ripBoulder, updateBoulders } from './boulder.js';
-import { openSettings } from './ui.js';
+import { openMenu } from './ui.js';
+import { summonEclipse } from './eclipse.js';
+import { startMeteorShower } from './meteor.js';
 import { V } from './vec.js';
 
 const UP = { x: 0, y: 1, z: 0 };
@@ -43,7 +46,7 @@ function mainhand(player) {
 
 // Descricao de uso mostrada ao passar o dedo/mouse sobre cada item
 const LORE = {
-  [ITEM.EMBLEM]: ['§7Usar: transformar / destransformar', '§7Agachar + usar: configurações'],
+  [ITEM.EMBLEM]: ['§7Usar: transformar / destransformar', '§7Agachar + usar: menu', '§8(desafios, configurações e controles)'],
   [ITEM.FLIGHT]: ['§7No chão: decolagem automática', '§7Voando: pousar', '§7Toque duplo para o lado: giro de esquiva',
     '§7Supersônico por 2,5 s: Mach 2', '§8Dica: pulo duplo também faz voar'],
   [ITEM.HEAT]: ['§7Toque: liga / desliga (até 15 s)', '§7Esquenta em 2 s: mais forte e mais largo', '§7Varra com o olhar para cortar',
@@ -83,7 +86,14 @@ export function giveItems(player, list) {
 
 export function onItemUse(player, st, id, tick) {
   if (id === ITEM.EMBLEM) {
-    if (player.isSneaking) { openSettings(player); return; }
+    if (player.isSneaking) {
+      openMenu(player, {
+        on: st.on,
+        eclipse: () => { if (!summonEclipse(player)) actionbar(player, '§cNão há espaço para o Eclipse aparecer aqui.'); },
+        meteors: () => { if (!startMeteorShower(player)) actionbar(player, '§6Já há uma chuva de meteoros acontecendo.'); },
+      });
+      return;
+    }
     if (st.power === POW.TRANSFORM || st.power === POW.DETRANSFORM) return;
     if (!st.on) startTransform(player, st);
     else startDetransform(player, st);
@@ -94,6 +104,7 @@ export function onItemUse(player, st, id, tick) {
     return;
   }
   if (st.power === POW.TRANSFORM || st.power === POW.DETRANSFORM) return;
+  if (heroBusy(st) || st.heldBy) return;                              // arremessado, nocauteado ou preso
   if (st.power === POW.NOVA_CHARGE || st.power === POW.NOVA) return; // o supremo nao pode ser interrompido
   if (st.power === POW.GRAB || st.power === POW.THROW || st.power === POW.LIFT) return; // maos ocupadas
   switch (id) {
@@ -223,10 +234,12 @@ function tutorial(player) {
     '§e• Pousar:§f desça até o chão  §8|  §eSuper velocidade:§f correr',
     '§e• Combate:§f 6 golpes no chão e 3 no ar; o golpe final arremessa',
     '§e• Agarrar:§f agachado, bata num inimigo; solte o agachar para arremessar',
+    '§e• Investida:§f ataque no vazio com um inimigo na mira e voe até ele',
+    '§e• Rochas:§f agachado, bata no chão para arrancar uma; solte o agachar para arremessar',
     '§e• Looping:§f toque duas vezes no pulo voando',
     '§e• Poderes:§f itens da barra (cada um tem uma descrição)',
     '§6• Explosão Solar:§f voando, agache e use o Impacto',
-    '§e• Configurações:§f agachar + usar o Emblema',
+    '§e• Menu:§f agachar + usar o Emblema (desafie o §4Eclipse§e, chame uma §6chuva de meteoros§e, configurações)',
   ];
   for (const l of lines) player.sendMessage(l);
 }
@@ -1022,4 +1035,7 @@ export const POWER_NAMES = {
   [POW.PUNCH]: '§6Super soco', [POW.CLAP]: '§fPalma trovão', [POW.SLAM]: '§fPancada no chão',
   [POW.NOVA_CHARGE]: '§6Concentrando energia solar', [POW.NOVA]: '§e§lEXPLOSÃO SOLAR',
   [POW.GRAB]: '§6Agarrando §7(solte o agachar)', [POW.THROW]: '§6§lARREMESSO',
+  [POW.LIFT]: '§6Segurando §7(solte o agachar)', [POW.BLOCK]: '§7Defendendo', [POW.DASH]: '§e§lINVESTIDA',
+  [POW.TUMBLE]: '§c§lARREMESSADO', [POW.KO]: '§4§lNOCAUTEADO', [POW.GETUP]: '§7Levantando',
+  [POW.HURT]: '§cAtingido', [POW.HURT_HEAVY]: '§c§lAtingido',
 };

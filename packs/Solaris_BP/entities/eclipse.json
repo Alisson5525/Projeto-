@@ -1,0 +1,59 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "solaris:eclipse",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "superman:on": { "type": "bool", "default": true, "client_sync": true },
+        "superman:fly": { "type": "int", "range": [0, 17], "default": 3, "client_sync": true },
+        "superman:power": { "type": "int", "range": [0, 40], "default": 0, "client_sync": true },
+        "superman:charge": { "type": "float", "range": [0.0, 1.0], "default": 0.0, "client_sync": true },
+        "superman:combat": { "type": "bool", "default": true, "client_sync": true },
+        "superman:input": { "type": "int", "range": [0, 8], "default": 4, "client_sync": true },
+        "superman:hit": { "type": "int", "range": [0, 63], "default": 0, "client_sync": true }
+      }
+    },
+    "component_groups": {
+      "solaris:shielded": {
+        "minecraft:damage_sensor": { "triggers": [{ "cause": "all", "deals_damage": "no" }] }
+      }
+    },
+    "components": {
+      "minecraft:health": { "value": 600, "max": 600 },
+      "minecraft:boss": { "should_darken_sky": false, "hud_range": 64, "name": "Eclipse" },
+      "minecraft:physics": { "has_gravity": false, "has_collision": true },
+      "minecraft:collision_box": { "width": 0.6, "height": 1.9 },
+      "minecraft:knockback_resistance": { "value": 1.0 },
+      "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
+      "minecraft:breathable": { "breathes_water": true, "breathes_air": true, "suffocate_time": -1, "total_supply": 15 },
+      "minecraft:persistent": {},
+      "minecraft:nameable": { "always_show": false, "allow_name_tag_renaming": false },
+      "minecraft:type_family": { "family": ["eclipse", "monster", "mob", "solaris_boss"] },
+      "minecraft:movement": { "value": 0.3 },
+      "minecraft:movement.basic": {},
+      "minecraft:can_fly": {},
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:damage_sensor": {
+        "triggers": [
+          { "cause": "fall", "deals_damage": "no" },
+          { "cause": "suffocation", "deals_damage": "no" },
+          { "cause": "fly_into_wall", "deals_damage": "no" },
+          { "cause": "drowning", "deals_damage": "no" },
+          { "cause": "lava", "deals_damage": "no" },
+          { "cause": "fire_tick", "deals_damage": "no" },
+          { "cause": "magma", "deals_damage": "no" },
+          { "cause": "block_explosion", "deals_damage": "no" },
+          { "cause": "fire", "deals_damage": "yes", "damage_multiplier": 0.35 },
+          { "cause": "freezing", "deals_damage": "yes", "damage_multiplier": 0.5 },
+          { "cause": "entity_explosion", "deals_damage": "yes", "damage_multiplier": 0.4 }
+        ]
+      }
+    },
+    "events": {
+      "solaris:shield_on": { "add": { "component_groups": ["solaris:shielded"] } },
+      "solaris:shield_off": { "remove": { "component_groups": ["solaris:shielded"] } }
+    }
+  }
+}

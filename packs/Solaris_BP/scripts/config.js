@@ -75,6 +75,9 @@ export const DEFAULT_SETTINGS = {
   hud: true,              // mostra velocidade/estado na barra de acao
   hurtPlayers: false,     // poderes em area atingem outros jogadores
   protectFriends: true,   // poupa aldeoes, golens e animais domesticados
+  autoDash: true,         // atacar no vazio voa ate o inimigo que estiver na mira
+  events: true,           // eventos aleatorios: chuva de meteoros e visitas do Eclipse
+  eventMinutes: 12,       // intervalo medio entre eventos (minutos transformado)
 };
 
 const KEY = 'superman:settings';

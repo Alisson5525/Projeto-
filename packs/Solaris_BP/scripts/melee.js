@@ -8,6 +8,8 @@ import { setFly, setPower, sync } from './state.js';
 import { canHit, hurt, pushMobs } from './targets.js';
 import { canGrab, launchProjectile, shatter, startGrab } from './combat.js';
 import { V, clamp } from './vec.js';
+import { heroBusy } from './vigor.js';
+import { struggle } from './eclipse.js';
 
 // imp: tick do impacto (igual a animacao), t: duracao, gap: ticks minimos antes do proximo golpe,
 // lvl: forca do hit-stop (0 a 3), dmg: dano extra no impacto, k/up: empurrao horizontal/vertical
@@ -57,7 +59,7 @@ function strike(player, st, target, tick, opts = {}) {
 
 /** Clique em inimigo (o jogo ja aplicou o dano basico). */
 export function onMeleeHit(player, st, target, tick) {
-  if (!st.on) return;
+  if (!st.on || heroBusy(st) || st.heldBy) return;
   const free = st.power === POW.NONE || isComboPower(st.power) || st.power === POW.DASH;
   if (player.isSneaking && free && canGrab(player, target)) {
     st.dash = undefined;
@@ -83,6 +85,8 @@ export function isComboPower(p) {
 /** Inicio de um balanco de ataque (mesmo no vazio). Decide no proximo tick se acertou alguem. */
 export function onSwing(player, st, tick) {
   if (!st.on) return;
+  if (st.heldBy) { struggle(st); return; }
+  if (heroBusy(st)) return;
   st.swingTick = tick;
   system.runTimeout(() => {
     try {
@@ -91,7 +95,7 @@ export function onSwing(player, st, tick) {
       const free = st.power === POW.NONE || isComboPower(st.power);
       if (!free || st.dash) return;
       if (isComboPower(st.power) && system.currentTick - st.moveStart < st.moveGap) return;
-      if (!tryDash(player, st, system.currentTick)) whiff(player, st, system.currentTick);
+      if (!getSettings().autoDash || !tryDash(player, st, system.currentTick)) whiff(player, st, system.currentTick);
     } catch (e) { /* jogador saiu */ }
   }, 1);
 }

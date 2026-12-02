@@ -109,13 +109,17 @@ export function boulderThrowTick(player, st, tick) {
   const dim = player.dimension;
   const look = player.getViewDirection();
   const hand = V.add(player.getHeadLocation(), V.add(V.mul(look, 1.6), { x: 0, y: 0.2, z: 0 }));
-  try {
-    b.e.teleport(hand, { keepVelocity: false });
-    b.e.setProperty('solaris:state', 2);
-    b.e.clearVelocity();
-    b.e.applyImpulse(V.add(V.mul(look, 2.7), { x: 0, y: 0.12, z: 0 }));
-  } catch (e) { /* */ }
-  flying.push({ e: b.e, player, mat: b.mat, from: tick, until: tick + 140, hit: new Set() });
+  if (b.onThrow) {
+    b.onThrow(look, hand);
+  } else {
+    try {
+      b.e.teleport(hand, { keepVelocity: false });
+      b.e.setProperty('solaris:state', 2);
+      b.e.clearVelocity();
+      b.e.applyImpulse(V.add(V.mul(look, 2.7), { x: 0, y: 0.12, z: 0 }));
+    } catch (e) { /* */ }
+    flying.push({ e: b.e, player, mat: b.mat, from: tick, until: tick + 140, hit: new Set() });
+  }
   particle(dim, 'superman:sonic_boom', hand, { dir: look, radius: 2 });
   particle(dim, 'superman:impact_flash', hand, { radius: 1.4 });
   sound(dim, 'item.trident.throw', hand, 1, 0.5);
@@ -128,6 +132,7 @@ export function dropBoulder(player, st) {
   const b = st.boulder;
   st.boulder = undefined;
   if (!b) return;
+  if (b.onDrop) { b.onDrop(); return; }
   try {
     if (!b.e.isValid) return;
     b.e.setProperty('solaris:state', 2);

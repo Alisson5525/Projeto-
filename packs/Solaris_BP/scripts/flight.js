@@ -4,6 +4,7 @@ import { blast, breakSphere, debrisColor, debrisKind, groundColor, isFragile, wa
 import { flashArea, later, particle, q, ringBurst, shake, shakeArea, sound } from './fx.js';
 import { setFly, sync } from './state.js';
 import { dashTick } from './melee.js';
+import { flingTick, koTick } from './vigor.js';
 import { pushMobs } from './targets.js';
 import { V, clamp } from './vec.js';
 
@@ -366,6 +367,25 @@ export function updateFlight(player, st, inp, tick) {
   if (creativeFly || flightBlocked(player)) {
     if (st.fly !== FLY.NONE) resetFlight(player, st);
     st.dash = undefined;
+    return;
+  }
+
+  // arremessado por um golpe pesado, nocauteado ou preso nas maos do Eclipse: sem controle
+  if (st.fling) {
+    const v = flingTick(player, st, tick);
+    st.vel = v;
+    if (st.fly !== FLY.NONE) setFly(player, st, FLY.NONE);
+    applyVel(player, { x: v.x * st.gain, y: v.y, z: v.z * st.gain });
+    return;
+  }
+  if (st.ko) {
+    koTick(player, st, tick);
+    st.vel = V.zero();
+    return;
+  }
+  if (st.heldBy) {
+    st.vel = V.zero();
+    if (st.fly !== FLY.NONE) setFly(player, st, FLY.NONE);
     return;
   }
 

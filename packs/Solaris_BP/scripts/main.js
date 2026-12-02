@@ -7,6 +7,10 @@ import { resetFlight, updateFlight } from './flight.js';
 import { POWER_NAMES, giveItems, maintainEffects, onBlockPunch, onItemUse, restore, updatePowers } from './powers.js';
 import { clearMelee, onMeleeHit, onSwing } from './melee.js';
 import { dropBoulder } from './boulder.js';
+import { heroBusy, vigorBar, vigorTick } from './vigor.js';
+import { fightingEclipse } from './eclipse.js';
+import { eventsTick } from './events.js';
+import './meteor.js';
 import { dropState, getState, setFly, setPower, sync } from './state.js';
 import { V, sign0 } from './vec.js';
 
@@ -59,7 +63,8 @@ function hud(player, st, tick) {
     if (V.len(v) > 6) v = player.getVelocity(); // teleporte: ignora o salto
     extra = st.fly === FLY.CHARGE ? bar(st.charge, '§6') : `§e${Math.round(V.len(v) * 72)} km/h`;
   }
-  actionbar(player, `§6§lSOLARIS§r §8| ${name} §8| ${extra}`);
+  const vig = (st.vigor ?? 100) < 99.5 || fightingEclipse(player) ? ` §8| ${vigorBar(st)}` : '';
+  actionbar(player, `§6§lSOLARIS§r §8| ${name} §8| ${extra}${vig}`);
 }
 
 function bar(x, color = '§a') {
@@ -77,7 +82,17 @@ function tickPlayer(player, tick) {
   sync(player, st, 'combat', st.on && tick < st.combatUntil);
   const inp = readInput(player);
   sync(player, st, 'input', (inp.fwd + 1) * 3 + (inp.right + 1));
-  if (st.on) maintainEffects(player, st, tick);
+  if (st.on) {
+    maintainEffects(player, st, tick);
+    vigorTick(player, st, tick);
+    eventsTick(player, st, tick);
+    // defesa: agachar durante a luta com o Eclipse ergue a guarda
+    if (inp.sneak && fightingEclipse(player) && (st.power === POW.NONE || st.power === POW.BLOCK) && !st.boulder && !heroBusy(st) && !st.heldBy) {
+      if (st.power !== POW.BLOCK) setPower(player, st, POW.BLOCK);
+      st.powerTimeout = tick + 3;
+      st.sneakTicks = 0;
+    }
+  }
   updatePowers(player, st, inp, tick);
   if (st.on) updateFlight(player, st, inp, tick);
   else st.jumpEdge = false;
@@ -169,7 +184,7 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
       giveItems(player, [ITEM.EMBLEM]);
       try { player.setDynamicProperty('superman:got_emblem', true); } catch (e) { /* */ }
       player.sendMessage('§6[Solaris]§r Você recebeu o §eEmblema Solar§r! Use-o para se transformar.');
-      player.sendMessage('§7Pulo duplo = voar  |  correr = super velocidade  |  agachar + usar o Emblema = configurações');
+      player.sendMessage('§7Pulo duplo = voar  |  correr = super velocidade  |  agachar + usar o Emblema = menu');
     }
   }
 });

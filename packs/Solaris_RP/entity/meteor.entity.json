@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "solaris:meteor",
+      "materials": {
+        "default": "entity_alphatest",
+        "glow": "warden_bioluminescent_layer"
+      },
+      "textures": {
+        "rock": "textures/entity/meteor/meteor",
+        "glow": "textures/entity/meteor/meteor_glow",
+        "ice": "textures/entity/meteor/meteor_ice"
+      },
+      "geometry": {
+        "default": "geometry.solaris.meteor"
+      },
+      "scripts": {
+        "scale": "0.8 + q.property('solaris:size') * 0.45",
+        "animate": [
+          "spin"
+        ]
+      },
+      "animations": {
+        "spin": "animation.solaris.meteor.spin"
+      },
+      "render_controllers": [
+        "controller.render.solaris.meteor",
+        {
+          "controller.render.solaris.meteor_glow": "!q.property('solaris:frozen')"
+        }
+      ]
+    }
+  }
+}

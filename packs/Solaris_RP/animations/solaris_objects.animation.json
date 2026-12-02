@@ -12,6 +12,19 @@
      ]
     }
    }
+  },
+  "animation.solaris.meteor.spin": {
+   "loop": true,
+   "bones": {
+    "core": {
+     "rotation": [
+      "q.life_time * 160.0",
+      "q.life_time * 90.0",
+      "q.life_time * 40.0"
+     ],
+     "scale": "1.0 + math.sin(q.life_time * 1400.0) * (q.property('solaris:frozen') ? 0.0 : 0.02)"
+    }
+   }
   }
  }
 }

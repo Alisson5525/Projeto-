@@ -39,4 +39,33 @@ for (const id of [...Object.keys(hand.animations), ...Object.keys(all)]) {
   if (!map[short]) { map[short] = id; added++; }
 }
 if (added) fs.writeFileSync(entFile, JSON.stringify(ent, null, 2) + '\n');
+// Eclipse: mesma logica de animacao do heroi, sem as partes do jogador (primeira pessoa, itens, vanilla)
+const desc = ent['minecraft:client_entity'].description;
+const smLines = (list) => list.filter((l) => /^\s*v\.sm_/.test(l));
+const pre = smLines(desc.scripts.pre_animation).map((l) => {
+  if (l.startsWith('v.sm_full =')) return 'v.sm_full = 1.0;';
+  if (l.startsWith('v.sm_still =')) return 'v.sm_still = (v.sm_fly == 0 && v.sm_pow == 0 && q.is_on_ground && v.sm_gs < 0.3) ? v.sm_still + v.sm_dt : 0.0;';
+  return l;
+});
+const eclipse = {
+  format_version: '1.10.0',
+  'minecraft:client_entity': {
+    description: {
+      identifier: 'solaris:eclipse',
+      materials: { default: 'entity_alphatest', sm_glow: 'warden_bioluminescent_layer' },
+      textures: { superman: 'textures/entity/eclipse/eclipse', superman_glow: 'textures/entity/eclipse/eclipse_glow' },
+      geometry: { superman: 'geometry.superman' },
+      spawn_egg: { base_color: '#1c1a22', overlay_color: '#c8141e' },
+      scripts: {
+        scale: '0.9375',
+        initialize: smLines(desc.scripts.initialize),
+        pre_animation: ['variable.tcos0 = (math.cos(q.modified_distance_moved * 38.17) * q.modified_move_speed) * 57.3;', ...pre],
+        animate: ['sm_base', 'sm_move', 'sm_power'],
+      },
+      animations: Object.fromEntries(Object.entries(desc.animations).filter(([k]) => k.startsWith('sm.') || ['sm_base', 'sm_move', 'sm_power'].includes(k))),
+      render_controllers: ['controller.render.superman.third_person', 'controller.render.superman.glow'],
+    },
+  },
+};
+fs.writeFileSync(path.join(RP, 'entity', 'eclipse.entity.json'), JSON.stringify(eclipse, null, 2) + '\n');
 console.log(`${Object.keys(all).length} animacoes geradas (${Math.round(fs.statSync(out).size / 1024)} KB); ${removed} removidas do arquivo manual; ${added} adicionadas na entidade`);
