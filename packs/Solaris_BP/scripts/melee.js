@@ -10,6 +10,7 @@ import { canGrab, launchProjectile, shatter, startGrab } from './combat.js';
 import { V, clamp } from './vec.js';
 import { heroBusy } from './vigor.js';
 import { struggle } from './eclipse.js';
+import { tryCatchMeteor } from './meteor.js';
 
 // imp: tick do impacto (igual a animacao), t: duracao, gap: ticks minimos antes do proximo golpe,
 // lvl: forca do hit-stop (0 a 3), dmg: dano extra no impacto, k/up: empurrao horizontal/vertical
@@ -68,6 +69,7 @@ export function onMeleeHit(player, st, target, tick) {
   }
   if (!free) return;
   st.lastClickHit = tick;
+  if (target.typeId === 'solaris:meteor' && tryCatchMeteor(player, st, target)) return;
   if (target.typeId === 'minecraft:player' && !getSettings().hurtPlayers) return;
   if (st.dash) st.dash = undefined;
   // golpe ainda acontecendo: o clique so conta depois da janela minima (o soco precisa ser visto)

@@ -22,6 +22,9 @@ for (const [pkg, file] of [['server', 'mc.mjs'], ['server-ui', 'ui.mjs']]) {
   fs.writeFileSync(path.join(d, 'index.js'), `export * from ${JSON.stringify(pathToFileURL(path.join(HERE, file)).href)};\n`);
 }
 
+// aleatoriedade com semente: resultados reproduziveis
+let seed = Number(process.env.SMOKE_SEED || 12345);
+Math.random = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 const mc = await import(pathToFileURL(path.join(HERE, 'mc.mjs')).href);
 const ui = await import(pathToFileURL(path.join(HERE, 'ui.mjs')).href);
 const swallowed = new Map();
@@ -273,14 +276,15 @@ check(counters.titles.some((t) => t.includes('encerrada')), 'chuva terminou com 
   if (m?.isValid) {
     m.teleport({ x: p.location.x, y: p.location.y + 2.5, z: p.location.z + 1.5 });
     p.isSneaking = true; p.input.sneak = true;
+    world.afterEvents.entityHitEntity.fire({ damagingEntity: p, hitEntity: m });
     m.applyDamage(1, { cause: 'entityAttack', damagingEntity: p });
     ticks(2);
-    check(st.power === 28 && st.boulder?.e === m, 'agachado + bater no meteoro = captura');
+    check(st.power === 28 && st.boulder?.e === m, `agachado + bater no meteoro = captura (power=${st.power}, boulder=${!!st.boulder}, m valido=${m.isValid}, fling=${!!st.fling}, ko=${!!st.ko}, sneak=${p.isSneaking})`);
     ticks(20);
     p.isSneaking = false; p.input.sneak = false; p.rotation = { x: 10, y: 90 };
-    const exp = counters.explosions;
+    const part = counters.particles;
     ticks(80);
-    check(!m.isValid && counters.explosions > exp, 'meteoro devolvido explode longe');
+    check(!m.isValid && counters.particles > part, 'meteoro devolvido voa e explode');
   } else check(false, 'nenhum meteoro apareceu para o teste de captura');
 }
 

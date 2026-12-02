@@ -95,6 +95,14 @@ world.afterEvents.entityHurt.subscribe((ev) => {
 
 function center(e) { return V.add(e.location, { x: 0, y: 0.7, z: 0 }); }
 
+/** Clique num meteoro estando agachado: agarra (chamado direto pelo combate, sem esperar o evento de dano). */
+export function tryCatchMeteor(player, st, e) {
+  const m = meteors.get(e.id);
+  if (!m || m.held || !player.isSneaking || !st.on || st.boulder) return false;
+  catchMeteor(player, st, m);
+  return true;
+}
+
 function credit(m, who, how) {
   if (!m.shower || m.credited || m.thrown) return;
   m.credited = true;
