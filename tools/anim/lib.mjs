@@ -7,6 +7,8 @@
 // Pes: definidos por alvo {f: frente, s: para fora, up: altura} em pixels do modelo; a cinematica inversa
 // calcula coxa/canela a cada amostra, entao os pes ficam plantados mesmo com o quadril se movendo.
 
+export const CLIENT_HITSTOP = false;
+
 export const BONE = {
   root: 'sm_yaw', pitch: 'sm_pitch', roll: 'sm_roll', waist: 'waist', body: 'body', head: 'head',
   rArm: 'rightArm', rFore: 'rightForearm', lArm: 'leftArm', lFore: 'leftForearm',
@@ -164,7 +166,8 @@ export function makeAnim(keys, opts = {}) {
     }
   }
   const out = { loop: opts.loop ?? 'hold_on_last_frame', animation_length: Math.round(len * 1000) / 1000 };
-  if (opts.hitstop) out.anim_time_update = 'q.anim_time + q.delta_time * v.sm_ts';
+  // hit-stop no cliente via anim_time_update: desligado ate confirmar que o jogo aceita
+  if (opts.hitstop && CLIENT_HITSTOP) out.anim_time_update = 'q.anim_time + q.delta_time * v.sm_ts';
   if (opts.timeUpdate) out.anim_time_update = opts.timeUpdate;
   if (opts.loop === true) out.loop = true;
   out.bones = bones;

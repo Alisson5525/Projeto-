@@ -3342,8 +3342,7 @@
           }
         }
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.land_soft.core": {
       "animation_length": 0.9,
@@ -3658,8 +3657,7 @@
         },
         "root": {}
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.land_hero.arms": {
       "animation_length": 1.8,
@@ -3905,8 +3903,7 @@
           }
         }
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.land_hero.core": {
       "animation_length": 1.8,
@@ -4333,8 +4330,7 @@
         },
         "root": {}
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.transform.legs": {
       "animation_length": 2,
@@ -6187,8 +6183,7 @@
           }
         }
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.clap.upper": {
       "animation_length": 1,
@@ -6503,8 +6498,7 @@
         },
         "root": {}
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.slam.legs": {
       "animation_length": 1.2,
@@ -6686,8 +6680,7 @@
           }
         }
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.slam.upper": {
       "animation_length": 1.2,
@@ -7002,8 +6995,7 @@
         },
         "root": {}
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.grab.legs": {
       "animation_length": 0.35,
@@ -7531,8 +7523,7 @@
           }
         }
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.throw.upper": {
       "animation_length": 0.75,
@@ -7846,8 +7837,7 @@
           }
         }
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.nova_charge.legs": {
       "bones": {
@@ -8092,8 +8082,7 @@
           }
         }
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.nova_release.upper": {
       "animation_length": 1.2,
@@ -8316,8 +8305,7 @@
         },
         "root": {}
       },
-      "loop": "hold_on_last_frame",
-      "anim_time_update": "q.anim_time + q.delta_time * v.sm_ts"
+      "loop": "hold_on_last_frame"
     },
     "animation.superman.fp.charge": {
       "bones": {
