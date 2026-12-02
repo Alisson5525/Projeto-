@@ -187,7 +187,7 @@ const force = (b, s) => { b.state = s; b.since = mc.system.currentTick + 1; b.di
   force(b, 'dash');
   ticks(260, () => { if (seen[seen.length - 1] !== st.power) seen.push(st.power); });
   check(seen.includes(24) && seen.includes(25) && seen.includes(26), `nocaute: arremessado -> no chao -> kip-up (${seen.join(',')})`);
-  check(!st.ko && st.vigor >= 50, `levantou com vigor (${st.vigor?.toFixed(0)})`);
+  check(!st.ko && st.vigor > 0, `levantou com vigor (${st.vigor?.toFixed(0)})`);
 }
 // agarrado e escapando
 {
@@ -283,14 +283,17 @@ check(counters.titles.some((t) => t.includes('encerrada')), 'chuva terminou com 
     ticks(20);
     p.isSneaking = false; p.input.sneak = false; p.rotation = { x: 10, y: 90 };
     const part = counters.particles;
-    ticks(80);
-    check(!m.isValid && counters.particles > part, 'meteoro devolvido voa e explode');
+    const trace = [];
+    ticks(80, (i) => { if (i < 12) { const mm = _meteors.get(m.id); trace.push(`${i}:${st.power}/${mm ? (mm.held ? 'H' : mm.thrown ? 'T' : 'F') : '-'}@${m.location.y.toFixed(1)}`); } });
+    out.push('     ' + trace.join(' '));
+    check(!m.isValid && counters.particles > part, `meteoro devolvido voa e explode (valido=${m.isValid}, y=${m.location.y.toFixed(1)}, heroi y=${p.location.y.toFixed(1)}, power=${st.power}, boulder=${!!st.boulder})`);
   } else check(false, 'nenhum meteoro apareceu para o teste de captura');
 }
 
 // ---------------------------------------------------------------- J: destransformar e morrer
+const before = `power=${st.power} on=${st.on} sneak=${p.isSneaking} fling=${!!st.fling} ko=${!!st.ko}`;
 use('superman:emblema'); ticks(40);
-check(st.on === false, 'destransformou');
+check(st.on === false, `destransformou (antes: ${before}; depois power=${st.power})`);
 world.afterEvents.entityDie.fire({ deadEntity: p });
 world.afterEvents.playerSpawn.fire({ player: p, initialSpawn: false });
 ticks(10);

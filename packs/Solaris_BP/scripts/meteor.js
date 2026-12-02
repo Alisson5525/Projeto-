@@ -248,6 +248,10 @@ function update(tick) {
       try { wall = dim.getBlockFromRay(c, dir, { maxDistance: sp + 1.2 + m.size * 0.4, includeLiquidBlocks: true, includePassableBlocks: false }); } catch (err) { /* */ }
       if (hitEnt) { impact(m, c); continue; }
       if (wall) { impact(m, V.add(wall.block.location, wall.faceLocation)); continue; }
+      // raspando no chao em angulo baixo: o bloco logo abaixo ja conta como impacto
+      let under;
+      try { under = dim.getBlock({ x: e.location.x, y: e.location.y - 0.2, z: e.location.z }); } catch (err) { /* */ }
+      if (under && !under.isAir && !under.isLiquid && m.vel.y < 0) { impact(m, e.location); continue; }
       if (tick - m.from > 400 || c.y < dim.heightRange.min + 2) { meteors.delete(id); e.remove(); continue; }
       e.teleport(V.add(e.location, m.vel), { keepVelocity: false });
     } catch (err) {

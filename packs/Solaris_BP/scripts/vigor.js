@@ -17,6 +17,12 @@ export function heroHit(player, st, amount, dir, kind, tick, source) {
     return;
   }
   if (st.ko) return;
+  // transformando/destransformando: a sequencia nao e interrompida (so gasta vigor)
+  if (st.power === POW.TRANSFORM || st.power === POW.DETRANSFORM) {
+    st.vigor = Math.max(1, (st.vigor ?? VIGOR_MAX) - amount);
+    st.vigorHitTick = tick;
+    return;
+  }
   const dim = player.dimension;
   const blocking = st.power === POW.BLOCK;
   if (blocking) {
