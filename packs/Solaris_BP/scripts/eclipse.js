@@ -13,6 +13,7 @@ import { V, clamp } from './vec.js';
 export const ECLIPSE_ID = 'solaris:eclipse';
 const R2D = 180 / Math.PI;
 const brains = new Map();
+export const _brains = brains; // para os testes
 const PROPS = { fly: 'superman:fly', power: 'superman:power', charge: 'superman:charge', hit: 'superman:hit' };
 const DARK = { r: 0.55, g: 0.1, b: 0.12 };
 
@@ -22,7 +23,8 @@ function prop(b, key, v) {
   if (b.sent[key] === v) return;
   try { b.e.setProperty(PROPS[key], v); b.sent[key] = v; } catch (e) { /* */ }
 }
-function setState(b, s, tick) { b.state = s; b.since = tick; }
+// o estado comeca a contar no proximo tick (t = 0 no primeiro tick em que ele roda)
+function setState(b, s, tick) { b.state = s; b.since = tick + 1; }
 function move(b, v) { b.vel = v; try { b.e.clearVelocity(); b.e.applyImpulse(v); } catch (e) { /* */ } }
 function hp(b) { try { const h = b.e.getComponent('minecraft:health'); return [h.currentValue, h.effectiveMax]; } catch (e) { return [1, 1]; } }
 function face(b, p) {
@@ -55,7 +57,7 @@ export function summonEclipse(player, quiet = false) {
 
 function brain(e, target) {
   const b = {
-    e, target, state: 'intro', since: system.currentTick, sent: {}, vel: V.zero(), orbit: Math.random() * Math.PI * 2, orbitDir: Math.random() < 0.5 ? 1 : -1,
+    e, target, state: 'intro', since: system.currentTick + 1, sent: {}, vel: V.zero(), orbit: Math.random() * Math.PI * 2, orbitDir: Math.random() < 0.5 ? 1 : -1,
     next: 0, aim: undefined, hits: 0, clash: 0, bias: 0.5, kv: V.zero(), stuck: 0, lastPos: undefined, enraged: false, hitN: 0, recent: [],
   };
   brains.set(e.id, b);
@@ -191,7 +193,7 @@ function think(b, tick) {
       }
       if (t >= len) {
         b.hits--; b.punch++;
-        if (b.hits > 0 && dist < 4) { prop(b, 'power', 0); b.since = tick; } else { prop(b, 'power', 0); b.next = tick + cooldown(b); setState(b, 'stalk', tick); }
+        if (b.hits > 0 && dist < 4) b.since = tick + 1; else { prop(b, 'power', 0); b.next = tick + cooldown(b); setState(b, 'stalk', tick); }
       }
       break;
     }
@@ -409,7 +411,8 @@ function heatState(b, tick, t, me, hc, dir, dist, h, st) {
   }
   if (clashing) {
     b.clash++;
-    b.bias = clamp(b.bias + ((st.heatPower || 0) - (b.enraged ? 0.8 : 0.7)) * 0.012, 0.1, 0.95);
+    // cabo de guerra: com a visao de calor do heroi no maximo, o ponto de choque avanca ate o Eclipse
+    b.bias = clamp(b.bias + ((st.heatPower || 0) >= 0.7 ? (b.enraged ? 0.009 : 0.012) : -0.004), 0.1, 0.95);
     end = V.lerp(h.getHeadLocation(), head, b.bias);
     if (tick % 2 === 0) {
       particle(dim, 'superman:impact_flash', end, { radius: 2.2 + Math.sin(tick) * 0.4 });
@@ -459,7 +462,8 @@ function heatState(b, tick, t, me, hc, dir, dist, h, st) {
       } catch (err) { /* */ }
     }
   }
-  if (t > 60 || (st && st.ko)) { prop(b, 'power', 0); prop(b, 'charge', 0); b.next = tick + cooldown(b); setState(b, 'stalk', tick); }
+  // choque de raios prolonga a disputa (ate ~7 s)
+  if (t > (clashing ? 150 : 60) || (st && st.ko)) { prop(b, 'power', 0); prop(b, 'charge', 0); b.next = tick + cooldown(b); setState(b, 'stalk', tick); }
 }
 
 // ---------------------------------------------------------------- reacoes
@@ -494,6 +498,7 @@ world.afterEvents.entityHurt.subscribe((ev) => {
   try { if (src) d = V.norm({ x: e.location.x - src.location.x, y: 0, z: e.location.z - src.location.z }); } catch (err) { /* */ }
   // tem "armadura" durante os proprios ataques: so golpes pesados interrompem
   const busy = ['dash', 'strike', 'grab', 'slam', 'heat'].includes(b.state);
+  if (b.state === 'heat' && !(heavyMove && ev.damage >= 10)) return; // concentrado no raio: so golpe pesado interrompe
   if (heavyMove && ev.damage >= 10) {
     b.holding = false;
     try { if (b.target) getState(b.target).heldBy = undefined; } catch (err) { /* */ }

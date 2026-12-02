@@ -13,6 +13,8 @@ import { V } from './vec.js';
 export const METEOR_ID = 'solaris:meteor';
 const meteors = new Map(); // id -> dados
 const showers = new Map(); // jogador -> chuva
+export const _meteors = meteors; // para os testes
+export const _showers = showers;
 const MOLTEN = { r: 1, g: 0.45, b: 0.12 };
 const ROCK = { r: 0.25, g: 0.22, b: 0.2 };
 

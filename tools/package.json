@@ -7,7 +7,8 @@
     "validate": "node validate.mjs",
     "typecheck": "tsc -p jsconfig.json",
     "build": "python3 -I build.py",
-    "check": "node validate.mjs --quiet && tsc -p jsconfig.json"
+    "check": "node validate.mjs --quiet && tsc -p jsconfig.json && node smoke/run.mjs",
+    "smoke": "node smoke/run.mjs"
   },
   "devDependencies": {
     "@minecraft/server": "2.8.0",
