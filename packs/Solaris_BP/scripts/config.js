@@ -8,6 +8,7 @@ export const PROP = {
   charge: 'superman:charge',
   input: 'superman:input',
   combat: 'superman:combat',
+  hit: 'superman:hit',
 };
 
 // Estados de voo/locomocao (iguais aos usados nos controladores de animacao)

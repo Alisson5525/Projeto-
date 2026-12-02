@@ -52,6 +52,15 @@
           ],
           "default": 4,
           "client_sync": true
+        },
+        "superman:hit": {
+          "type": "int",
+          "range": [
+            0,
+            63
+          ],
+          "default": 0,
+          "client_sync": true
         }
       }
     },
