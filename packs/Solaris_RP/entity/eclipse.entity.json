@@ -21,6 +21,7 @@
       "scripts": {
         "scale": "0.9375",
         "initialize": [
+          "variable.is_paperdoll = 0.0;",
           "v.sm_full = 0.0;",
           "v.sm_arms = 1.0;",
           "v.sm_p = 0.0;",

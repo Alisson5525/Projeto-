@@ -1,5 +1,6 @@
 // Rochas: agachar + bater no chao arranca um pedaco do terreno (com a textura do material);
 // o heroi ergue a rocha acima da cabeca e, ao soltar o agachar, arremessa. Ela se espatifa onde bater.
+import { system, world } from '@minecraft/server';
 import { POW, getSettings } from './config.js';
 import { blast, breakBlocks, debrisColor, isBreakable, isFragile, sphereBlocks, spawnDebris } from './destruction.js';
 import { actionbar, particle, q, ringBurst, shake, shakeArea, sound } from './fx.js';
@@ -200,3 +201,14 @@ export function updateBoulders(tick) {
     if (done) flying.splice(i, 1);
   }
 }
+
+// rochas que sobraram de uma sessao anterior (mundo recarregado no meio de um arremesso) somem
+world.afterEvents.entityLoad.subscribe((ev) => {
+  system.run(() => {
+    try {
+      const e = ev.entity;
+      if (e.typeId !== 'solaris:boulder' || flying.some((f) => f.e === e)) return;
+      e.remove();
+    } catch (err) { /* */ }
+  });
+});

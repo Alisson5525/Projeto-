@@ -18,7 +18,15 @@ const mv = (seq, dur, base = on) => ({ dur, views: ['three', 'side'], group: 'mo
 
 const ECL = { geo: 'models/entity/superman.geo.json', id: 'geometry.superman', tex: 'textures/entity/eclipse/eclipse', glow: 'textures/entity/eclipse/eclipse_glow' };
 
+const chain = (seq, end) => [[0, fight], ...seq.flatMap(([t, pw, hitAt]) => [[t, { props: P({ power: pw }) }], [t + hitAt, { props: P({ hit: 5 + Math.round(t * 10) * 4 }) }]]), [end, { props: P({ power: 0 }) }]];
+
 export default {
+  show_combo: { dur: 4.2, views: ['three'], dist: 84, timeline: chain([[0.25, 9, 0.1], [0.7, 10, 0.12], [1.15, 12, 0.14], [1.65, 11, 0.16], [2.2, 13, 0.22], [2.85, 14, 0.27]], 3.75) },
+  show_air: { dur: 2.2, views: ['side'], dist: 84, timeline: [[0, airFight], [0.2, { props: P({ power: 15 }) }], [0.33, { props: P({ hit: 9 }) }], [0.65, { props: P({ power: 16 }) }], [0.87, { props: P({ hit: 13 }) }], [1.25, { props: P({ power: 17 }) }], [1.46, { props: P({ hit: 18 }) }], [1.9, { props: P({ power: 0 }) }]] },
+  show_eclipse: { dur: 3.4, views: ['three'], dist: 84, model: ECL, timeline: [[0, airFight], [0.1, { props: P({ power: 30 }) }], [2.3, { props: P({ power: 14 }) }], [2.57, { props: P({ hit: 7 }) }], [3.2, { props: P({ power: 0 }) }]] },
+  show_ko: { dur: 3.6, views: ['three'], dist: 84, timeline: [[0, fight], [0.2, { props: P({ power: 23 }) }], [0.9, { props: P({ power: 24 }), q: { is_on_ground: 0 } }], [1.5, { props: P({ power: 25 }), q: { is_on_ground: 1 } }], [2.5, { props: P({ power: 26 }) }], [3.5, { props: P({ power: 0 }) }]] },
+  show_heat: { dur: 2.6, views: ['three'], dist: 84, timeline: [[0, on], [0.2, { props: P({ power: 3 }) }], [0.8, { props: P({ charge: 0.5 }) }], [1.4, { props: P({ charge: 1 }) }], [2.3, { props: P({ power: 0, charge: 0 }) }]] },
+  show_fly: { dur: 3.0, views: ['side'], dist: 90, timeline: [[0, { ...on, q: { is_on_ground: 0, ground_speed: 19 } }], [0.05, { props: P({ fly: 3 }) }], [0.6, { props: P({ fly: 4 }) }], [1.3, { props: P({ fly: 5 }), q: { ground_speed: 44 } }], [2.3, { props: P({ fly: 3 }), q: { ground_speed: 2 } }]] },
   eclipse_rest: { dur: 0.05, views: ['front', 'three', 'back'], model: ECL, timeline: [[0, { props: P({ on: true }) }]] },
   eclipse_taunt: { dur: 2.4, views: ['three'], model: ECL, timeline: [[0, airFight], [0.1, { props: P({ power: 30 }) }]] },
   heat: pw(3, 1.6, on, [[0.6, { props: P({ charge: 0.6 }) }], [1.2, { props: P({ charge: 1 }) }]]),

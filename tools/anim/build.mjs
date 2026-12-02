@@ -18,7 +18,7 @@ for (const f of fs.readdirSync(defsDir).filter((f) => f.endsWith('.mjs')).sort()
 }
 const sorted = Object.fromEntries(Object.entries(all).sort(([a], [b]) => a.localeCompare(b)));
 const out = path.join(RP, 'animations', 'solaris_gen.animation.json');
-fs.writeFileSync(out, JSON.stringify({ format_version: '1.10.0', animations: sorted }, null, 1) + '\n');
+fs.writeFileSync(out, JSON.stringify({ format_version: '1.10.0', animations: sorted }) + '\n');
 const handFile = path.join(RP, 'animations', 'superman.animation.json');
 const hand = JSON.parse(fs.readFileSync(handFile, 'utf8'));
 let removed = 0;
@@ -58,7 +58,7 @@ const eclipse = {
       spawn_egg: { base_color: '#1c1a22', overlay_color: '#c8141e' },
       scripts: {
         scale: '0.9375',
-        initialize: smLines(desc.scripts.initialize),
+        initialize: ['variable.is_paperdoll = 0.0;', ...smLines(desc.scripts.initialize)],
         pre_animation: ['variable.tcos0 = (math.cos(q.modified_distance_moved * 38.17) * q.modified_move_speed) * 57.3;', ...pre],
         animate: ['sm_base', 'sm_move', 'sm_power'],
       },
