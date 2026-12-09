@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minhas diárias</title>
+<meta name="description" content="Controle de dias trabalhados, horas extras e quanto falta receber. Funciona sem internet.">
+<meta name="theme-color" content="#4a2aa8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a1a6c" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Diárias">
+<style>
+/* VOICE everyday money tool for a day worker: sturdy, plain, friendly
+   IDEA a cartão de ponto on buff card stock, worked days stamped in violet carimbo ink
+   PICTURE the month's time card, each worked day a slightly crooked stamp carrying its overtime
+   COLOUR white ground, violet band and stamps #4a2aa8, buff card #f6e7b0, red print #b3261e
+   TYPE Barlow Condensed 700 for figures and headings, Barlow for text (shipped with the app, works offline)
+   LAYOUT phone: band with what is owed, then the card, the month's list, rates and backup; 900px+: card left, the rest right */
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#fff;--ink:#1b1a1f;--soft:#5d5966;--edge:#e2dfe8;--panel:#f6f5f9;--band:#4a2aa8;--stamp:#4a2aa8;--onstamp:#fff;--card:#f6e7b0;--cline:#dcc579;--print:#b3261e}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#131216);--ink:light-dark(#1b1a1f,#f0ede6);--soft:light-dark(#5d5966,#aca7b6);--edge:light-dark(#e2dfe8,#35323c);--panel:light-dark(#f6f5f9,#1d1b22);--band:light-dark(#4a2aa8,#2a1a6c);--stamp:light-dark(#4a2aa8,#b9a8ff);--onstamp:light-dark(#fff,#170f30);--card:light-dark(#f6e7b0,#2a2618);--cline:light-dark(#dcc579,#4b4229);--print:light-dark(#b3261e,#ff8f80)}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+button,input{font:inherit;color:inherit}
+button,label.btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--print);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--edge);background:var(--bg);font-weight:600}
+.btn.pri{background:var(--stamp);border-color:var(--stamp);color:var(--onstamp)}
+.btn:disabled{opacity:.45;cursor:default}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--band);color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) 0 20px}
+.band .wrap{display:grid;gap:14px}
+.band h1{font-size:clamp(32px,6vw,44px)}
+#taxa{margin:2px 0 0;opacity:.85}
+.owed{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 28px}
+.owed small{display:block;font-size:15px;font-weight:600;opacity:.85}
+#falta{font-size:clamp(52px,13vw,80px);white-space:nowrap}
+#recebido{font-size:28px;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts .btn{flex:1 1 auto}
+.btn.cl{background:#fff;border-color:#fff;color:#3b2190}
+.btn.ln{background:transparent;border-color:rgb(255 255 255/.65);color:#fff}
+#status{margin:0;font-weight:600;background:rgb(255 255 255/.14);border-radius:10px;padding:8px 12px}
+#status:empty{display:none}
+@media(min-width:900px){.band .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:end}.band .t{grid-area:1/1}.acts{grid-area:1/2}.owed,#status{grid-column:1/-1}.acts .btn{flex:0 0 auto}}
+.inst{background:var(--panel);border-bottom:1px solid var(--edge)}
+.inst .wrap{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
+.inst p{flex:1;margin:0;font-size:15px}
+.x{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:transparent;font-size:26px;line-height:1;color:var(--soft)}
+</style>
+<header class="band"><div class="wrap">
+<div class="t"><h1>Minhas diárias</h1><p id="taxa">Diária de R$ 150,00 e hora extra de R$ 25,00</p></div>
+<div class="owed">
+<div><small>Falta receber</small><div class="fig" id="falta">R$ 0,00</div></div>
+<div><small>Já recebido</small><div class="fig" id="recebido">R$ 0,00</div></div>
+</div>
+<div class="acts">
+<button type="button" class="btn cl" id="btnHoje">Trabalhei hoje</button>
+<button type="button" class="btn ln" id="btnPago" disabled>Recebi o pagamento</button>
+</div>
+<p id="status" role="status"></p>
+</div></header>
+<div class="inst" id="inst" hidden><div class="wrap">
+<p id="instTxt"></p>
+<button type="button" class="btn pri" id="btnInst" hidden>Instalar</button>
+<button type="button" class="x" id="instX" aria-label="Fechar aviso">×</button>
+</div></div>
+
+<style>
+.main{display:grid;gap:28px;padding-top:24px;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.card{background:var(--card);border-radius:16px;padding:14px clamp(8px,2.6vw,22px) 18px}
+.ch{display:flex;align-items:center;gap:6px;border-bottom:2.5px solid var(--print);padding-bottom:10px}
+.ch h2{flex:1;font-size:clamp(24px,5.4vw,34px);color:var(--print)}
+.nav,#irHoje{height:44px;min-width:44px;border-radius:10px;border:1.5px solid var(--cline);background:transparent;color:var(--print);font-weight:600}
+.nav{font-size:24px;line-height:1}
+#irHoje{padding:0 12px}
+.sem,#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.sem{padding:8px 0 4px;text-align:center;font-size:13px;font-weight:600;color:var(--print)}
+.dia{position:relative;min-height:46px;aspect-ratio:1;border:1px solid var(--cline);border-radius:8px;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1}
+.dia b{font-size:clamp(18px,4.4vw,24px);font-weight:600}
+.dia i{font-style:normal;font-size:13px;font-weight:700}
+.dia.hoje{border:2px dashed var(--stamp)}
+.dia.trab{background:var(--stamp);border-color:var(--stamp);color:var(--onstamp);transform:rotate(var(--r));box-shadow:inset 0 0 0 3px rgb(255 255 255/.22)}
+.dia.pago{border:2px solid var(--stamp);color:var(--stamp);transform:rotate(var(--r))}
+.dia.pago::after{content:"✓";position:absolute;top:3px;right:4px;font:700 13px/1 Barlow,sans-serif}
+.dia.novo{animation:carimbo .38s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes carimbo{from{transform:scale(1.5) rotate(var(--r));opacity:0}to{transform:scale(1) rotate(var(--r));opacity:1}}
+.mn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:12px;border-top:2.5px solid var(--print)}
+.mn small{display:block;font-size:13px;font-weight:600;color:var(--soft)}
+.mn b{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:clamp(22px,5vw,28px);white-space:nowrap}
+.dica{margin:10px 2px 0;font-size:14px;color:var(--soft)}
+</style>
+<main class="wrap main">
+<section class="card" aria-labelledby="mes">
+<div class="ch">
+<button type="button" class="nav" id="prev" aria-label="Mês anterior">‹</button>
+<h2 id="mes">Dezembro de 2026</h2>
+<button type="button" id="irHoje" hidden>Hoje</button>
+<button type="button" class="nav" id="next" aria-label="Próximo mês">›</button>
+</div>
+<div class="sem" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+<div id="grid"></div>
+<div class="mn">
+<div><small>Dias no mês</small><b id="mDias">0</b></div>
+<div><small>Horas extras</small><b id="mHoras">0 h</b></div>
+<div><small>Total do mês</small><b id="mTotal">R$ 0,00</b></div>
+</div>
+<p class="dica">Toque no dia em que você trabalhou. Carimbo cheio: a receber. Contorno com ✓: já recebido.</p>
+</section>
+
+<style>
+.side{display:grid;gap:24px}
+.side h2{font-size:28px;margin-bottom:8px}
+.lista{list-style:none;margin:0;padding:0;border-top:2.5px solid var(--ink)}
+.lista li{border-bottom:1px solid var(--edge)}
+.lista button{width:100%;min-height:58px;display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 2px;border:0;background:transparent;text-align:left}
+.lista .d{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;font-size:21px;line-height:1.1;white-space:nowrap}
+.lista .o{display:grid;font-size:15px}
+.lista .o em{font-style:normal;color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista .v{display:grid;justify-items:end;gap:2px;font-weight:600;white-space:nowrap}
+.tag{font-size:13px;font-weight:600;padding:1px 9px;border-radius:99px}
+.tag.p{background:var(--stamp);color:var(--onstamp)}
+.tag.r{border:1.5px solid var(--edge);color:var(--soft)}
+.lista .vz{padding:16px 2px;color:var(--soft)}
+.val{background:var(--panel);border-radius:16px;padding:16px}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 12px}
+.campos label,.fobs{display:grid;gap:4px;font-weight:600;font-size:14px}
+.inp{width:100%;height:46px;border:1.5px solid var(--edge);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg)}
+.nota{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.nota:empty{display:none}
+.val .acoes{margin-top:12px}
+</style>
+<div class="side">
+<section aria-labelledby="tLista">
+<h2 id="tLista">Dias de dezembro</h2>
+<ul class="lista" id="lista"></ul>
+</section>
+<section class="val" aria-labelledby="tVal">
+<h2 id="tVal">Valores</h2>
+<form id="fVal">
+<div class="campos">
+<label for="vDia">Diária (R$)<input class="inp" id="vDia" inputmode="decimal" autocomplete="off" value="150,00"></label>
+<label for="vHe">Hora extra (R$)<input class="inp" id="vHe" inputmode="decimal" autocomplete="off" value="25,00"></label>
+</div>
+<button type="submit" class="btn pri" id="vSalvar">Salvar valores</button>
+<p class="nota" id="nVal">Valem para os dias que você registrar daqui pra frente. Os dias já registrados guardam o valor da época.</p>
+</form>
+</section>
+<section class="val" aria-labelledby="tBk">
+<h2 id="tBk">Seus dados</h2>
+<p class="nota">Ficam guardados só neste celular e funcionam sem internet. Faça um backup de vez em quando: se trocar de celular ou apagar o app, é o backup que traz seus dias de volta.</p>
+<div class="acoes">
+<button type="button" class="btn pri" id="btnBk">Fazer backup</button>
+<label class="btn" for="fBk">Restaurar backup</label>
+<input type="file" class="vh" id="fBk" accept=".txt,.json,text/plain,application/json">
+</div>
+<p class="nota" id="nBk"></p>
+</section>
+</div>
+</main>
+
+<style>
+.veu{position:fixed;inset:0;z-index:10;background:rgb(10 6 30/.42);opacity:0;pointer-events:none;transition:opacity .2s}
+.veu.on{opacity:1;pointer-events:auto}
+.folha{position:fixed;left:0;right:0;bottom:0;z-index:11;max-width:520px;margin:0 auto;background:var(--bg);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 32px rgb(0 0 0/.2);transform:translateY(110%);visibility:hidden;transition:transform .24s ease-out,visibility 0s .24s}
+.folha.on{transform:none;visibility:visible;transition:transform .24s ease-out}
+.folha h3{font-size:30px}
+.folha .sub{margin:2px 0 0;color:var(--soft)}
+.passo{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;align-items:center;gap:10px;margin:16px 0 4px}
+.passo button{height:58px;border-radius:14px;border:1.5px solid var(--edge);background:var(--panel);font-size:30px;line-height:1}
+.passo button:disabled{opacity:.4}
+.passo div{text-align:center}
+.passo small{display:block;font-size:13px;font-weight:600;color:var(--soft)}
+#sH{font-size:42px}
+#sConta{margin:6px 0 10px;color:var(--soft);text-align:center}
+#sConta b{color:var(--ink);font-size:19px;white-space:nowrap}
+.chk{display:flex;align-items:center;gap:10px;min-height:46px;font-weight:600}
+.chk input{width:24px;height:24px;margin:0;accent-color:var(--stamp)}
+.fobs{margin-top:6px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.acoes .pri{flex:1 1 160px}
+.btn.del{border-color:transparent;background:transparent;color:var(--print)}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:12;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);display:none;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;font-weight:600}
+#toast.on{display:flex}
+#tDes{min-height:40px;padding:0 10px;border:0;background:transparent;color:inherit;text-decoration:underline}
+</style>
+<div class="veu" id="veu"></div>
+<div class="folha" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTit">
+<h3 id="sTit">Dia</h3>
+<p class="sub" id="sSub"></p>
+<div class="passo">
+<button type="button" id="sMenos" aria-label="Meia hora extra a menos">−</button>
+<div><small>Horas extras</small><div class="fig" id="sH">0 h</div></div>
+<button type="button" id="sMais" aria-label="Meia hora extra a mais">+</button>
+</div>
+<p id="sConta"></p>
+<label class="chk" for="sPago"><input type="checkbox" id="sPago">Já recebi este dia</label>
+<label class="fobs" for="sObs">Observação (opcional)<input class="inp" id="sObs" maxlength="140" autocomplete="off" placeholder="Ex.: obra da rua das Flores"></label>
+<div class="acoes">
+<button type="button" class="btn pri" id="sOk">Registrar dia</button>
+<button type="button" class="btn" id="sFechar">Cancelar</button>
+<button type="button" class="btn del" id="sRem" hidden>Remover dia</button>
+</div>
+</div>
+<div class="folha" id="conf" role="dialog" aria-modal="true" aria-labelledby="cTit">
+<h3 id="cTit">Confirmar</h3>
+<p class="sub" id="cTxt"></p>
+<div class="acoes">
+<button type="button" class="btn pri" id="cOk">Confirmar</button>
+<button type="button" class="btn" id="cNo">Cancelar</button>
+</div>
+</div>
+<div id="toast" role="status"><span id="tTxt"></span><button type="button" id="tDes">Desfazer</button></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const BRL = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'});
+const NUM = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 2});
+const fDia = new Intl.DateTimeFormat('pt-BR', {weekday: 'long', day: 'numeric', month: 'long'});
+const fSem = new Intl.DateTimeFormat('pt-BR', {weekday: 'short'});
+const fMes = new Intl.DateTimeFormat('pt-BR', {month: 'long', year: 'numeric'});
+const fMesSo = new Intl.DateTimeFormat('pt-BR', {month: 'long'});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const pad = n => String(n).padStart(2, '0');
+const chave = (y, m, d) => y + '-' + pad(m + 1) + '-' + pad(d);
+const hojeK = () => { const d = new Date(); return chave(d.getFullYear(), d.getMonth(), d.getDate()); };
+const dataDe = k => { const p = k.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+const valor = r => num(r.diaria) + num(r.extra) * num(r.he);
+const horas = h => NUM.format(h) + ' h';
+const extras = h => NUM.format(h) + (h < 2 ? ' h extra' : ' h extras');
+const dias = n => n + (n === 1 ? ' dia' : ' dias');
+const KEY = /^\d{4}-\d{2}-\d{2}$/;
+const CHAVE = 'minhas-diarias:v1';
+
+let regs = {}, cfg = {diaria: 150, he: 25};
+let ano = new Date().getFullYear(), mes = new Date().getMonth();
+let aberto = null, rasc = null, novo = null, acaoConf = null, desfazer = null, tToast = 0, pediuPersist = false;
+
+function status(t) { $('status').textContent = t; }
+
+function limpar(o) {
+  const r = {};
+  if (o && typeof o === 'object') {
+    for (const [k, v] of Object.entries(o)) {
+      if (KEY.test(k) && v && typeof v === 'object') {
+        r[k] = {data: k, extra: Math.max(0, num(v.extra)), diaria: num(v.diaria), he: num(v.he), pago: !!v.pago, obs: String(v.obs || '').slice(0, 140), criado: num(v.criado) || Date.now(), atualizado: num(v.atualizado) || num(v.criado) || Date.now()};
+      }
+    }
+  }
+  return r;
+}
+
+function carregar() {
+  try {
+    const s = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+    if (s && typeof s === 'object') {
+      regs = limpar(s.registros);
+      if (s.cfg && num(s.cfg.diaria) > 0) cfg = {diaria: num(s.cfg.diaria), he: num(s.cfg.he)};
+    }
+  } catch (e) { status('Não consegui ler os dados guardados neste celular.'); }
+}
+
+function gravar() {
+  try {
+    localStorage.setItem(CHAVE, JSON.stringify({versao: 1, cfg: cfg, registros: regs}));
+    if (!pediuPersist) {
+      pediuPersist = true;
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    }
+    return true;
+  } catch (e) {
+    status('Não deu para salvar neste celular. Libere espaço ou saia do modo anônimo do navegador.');
+    return false;
+  }
+}
+
+function topo() {
+  let falta = 0, rec = 0, pend = 0;
+  for (const r of Object.values(regs)) { const v = valor(r); if (r.pago) rec += v; else { falta += v; pend++; } }
+  $('falta').textContent = BRL.format(falta);
+  $('recebido').textContent = BRL.format(rec);
+  $('btnPago').disabled = !pend;
+}
+
+function grade() {
+  const tk = hojeK(), t = new Date();
+  const ini = new Date(ano, mes, 1).getDay(), n = new Date(ano, mes + 1, 0).getDate();
+  $('mes').textContent = cap(fMes.format(new Date(ano, mes, 1)));
+  $('irHoje').hidden = ano === t.getFullYear() && mes === t.getMonth();
+  let h = '', nd = 0, ext = 0, tot = 0;
+  for (let i = 0; i < ini; i++) h += '<span></span>';
+  for (let d = 1; d <= n; d++) {
+    const k = chave(ano, mes, d), r = regs[k];
+    let c = 'dia', x = '', lab = fDia.format(new Date(ano, mes, d));
+    if (r) {
+      c += r.pago ? ' pago' : ' trab'; nd++; ext += num(r.extra); tot += valor(r);
+      if (num(r.extra) > 0) x = '<i>+' + esc(NUM.format(num(r.extra))) + 'h</i>';
+      lab += ', ' + (r.pago ? 'recebido' : 'a receber') + ', ' + BRL.format(valor(r));
+    }
+    if (k === tk) { c += ' hoje'; lab += ', hoje'; }
+    if (k === novo) c += ' novo';
+    const rot = (((d * 37) % 7) - 3) * 0.8;
+    h += '<button type="button" class="' + c + '" data-k="' + k + '" style="--r:' + rot + 'deg" aria-label="' + esc(lab) + '"><b>' + d + '</b>' + x + '</button>';
+  }
+  novo = null;
+  $('grid').innerHTML = h;
+  $('mDias').textContent = nd;
+  $('mHoras').textContent = horas(ext);
+  $('mTotal').textContent = BRL.format(tot);
+}
+
+function lista() {
+  const nome = fMesSo.format(new Date(ano, mes, 1)), pre = ano + '-' + pad(mes + 1) + '-';
+  $('tLista').textContent = 'Dias de ' + nome;
+  const ks = Object.keys(regs).filter(k => k.startsWith(pre)).sort().reverse();
+  if (!ks.length) { $('lista').innerHTML = '<li class="vz">Nenhum dia registrado em ' + esc(nome) + '.</li>'; return; }
+  $('lista').innerHTML = ks.map(k => {
+    const r = regs[k], dt = dataDe(k), e = num(r.extra);
+    const sem = cap(fSem.format(dt).replace('.', ''));
+    return '<li><button type="button" data-k="' + esc(k) + '"><span class="d">' + esc(sem) + ' ' + pad(dt.getDate()) + '</span>'
+      + '<span class="o"><span>' + esc(e > 0 ? '+' + extras(e) : 'Sem hora extra') + '</span>' + (r.obs ? '<em>' + esc(r.obs) + '</em>' : '') + '</span>'
+      + '<span class="v">' + esc(BRL.format(valor(r))) + (r.pago ? '<span class="tag r">Recebido</span>' : '<span class="tag p">A receber</span>') + '</span></button></li>';
+  }).join('');
+}
+
+function taxa() {
+  $('taxa').textContent = 'Diária de ' + BRL.format(cfg.diaria) + ' e hora extra de ' + BRL.format(cfg.he);
+  if (document.activeElement !== $('vDia')) $('vDia').value = cfg.diaria.toFixed(2).replace('.', ',');
+  if (document.activeElement !== $('vHe')) $('vHe').value = cfg.he.toFixed(2).replace('.', ',');
+}
+
+function render() { topo(); grade(); lista(); }
+
+function conta() {
+  $('sH').textContent = horas(rasc.extra);
+  const v = rasc.diaria + rasc.extra * rasc.he;
+  const s = 'Diária ' + BRL.format(rasc.diaria) + (rasc.extra > 0 ? ' + ' + NUM.format(rasc.extra) + ' h × ' + BRL.format(rasc.he) : '') + ' = ';
+  $('sConta').innerHTML = esc(s) + '<b>' + esc(BRL.format(v)) + '</b>';
+  $('sMenos').disabled = rasc.extra <= 0;
+}
+
+function mostrar(id) { $('veu').classList.add('on'); $(id).classList.add('on'); }
+
+function fechar() {
+  for (const id of ['sheet', 'conf']) $(id).classList.remove('on');
+  $('veu').classList.remove('on');
+  aberto = null;
+  acaoConf = null;
+}
+
+function perguntar(tit, txt, ok, fn) {
+  $('cTit').textContent = tit;
+  $('cTxt').textContent = txt;
+  $('cOk').textContent = ok;
+  mostrar('conf');
+  acaoConf = fn;
+}
+
+function abrir(k) {
+  if (!KEY.test(k)) return;
+  aberto = k;
+  const r = regs[k];
+  rasc = r ? {extra: num(r.extra), diaria: num(r.diaria), he: num(r.he)} : {extra: 0, diaria: cfg.diaria, he: cfg.he};
+  $('sTit').textContent = cap(fDia.format(dataDe(k)));
+  $('sSub').textContent = r ? (r.pago ? 'Registrado e já recebido.' : 'Registrado, ainda a receber.') : 'Ainda não registrado.';
+  $('sPago').checked = !!(r && r.pago);
+  $('sObs').value = r && r.obs ? String(r.obs) : '';
+  $('sRem').hidden = !r;
+  $('sOk').textContent = r ? 'Salvar' : 'Registrar dia';
+  conta();
+  mostrar('sheet');
+}
+
+function aviso(t, fn) {
+  $('tTxt').textContent = t;
+  desfazer = fn || null;
+  $('tDes').hidden = !fn;
+  $('toast').classList.add('on');
+  clearTimeout(tToast);
+  tToast = setTimeout(() => { $('toast').classList.remove('on'); desfazer = null; }, 7000);
+}
+
+function salvar() {
+  if (!aberto) return;
+  const k = aberto, antes = regs[k] || null;
+  const corpo = {data: k, extra: rasc.extra, diaria: rasc.diaria, he: rasc.he, pago: $('sPago').checked, obs: $('sObs').value.trim().slice(0, 140), criado: antes ? antes.criado : Date.now()};
+  if (antes && antes.extra === corpo.extra && antes.pago === corpo.pago && antes.obs === corpo.obs) { fechar(); return; }
+  corpo.atualizado = Date.now();
+  const velho = regs;
+  regs = Object.assign({}, regs, {[k]: corpo});
+  if (!gravar()) { regs = velho; fechar(); render(); return; }
+  if (!antes) novo = k;
+  fechar();
+  render();
+}
+
+function remover() {
+  const k = aberto, antes = k ? regs[k] : null;
+  if (!antes) return;
+  const velho = regs, c = Object.assign({}, regs);
+  delete c[k];
+  regs = c;
+  if (!gravar()) { regs = velho; return; }
+  fechar();
+  render();
+  aviso('Dia ' + dataDe(k).getDate() + ' removido.', () => { regs = Object.assign({}, regs, {[k]: antes}); gravar(); render(); });
+}
+
+function pagarTudo() {
+  const ks = Object.keys(regs).filter(k => !regs[k].pago);
+  if (!ks.length) return;
+  const velho = regs, c = Object.assign({}, regs);
+  for (const k of ks) c[k] = Object.assign({}, c[k], {pago: true});
+  regs = c;
+  if (!gravar()) { regs = velho; render(); return; }
+  render();
+  aviso(dias(ks.length) + (ks.length === 1 ? ' marcado como recebido.' : ' marcados como recebidos.'), () => {
+    const d = Object.assign({}, regs);
+    for (const k of ks) if (d[k]) d[k] = Object.assign({}, d[k], {pago: false});
+    regs = d;
+    gravar();
+    render();
+  });
+}
+
+function pedirPago() {
+  const ks = Object.keys(regs).filter(k => !regs[k].pago);
+  if (!ks.length) return;
+  const tot = ks.reduce((s, k) => s + valor(regs[k]), 0);
+  perguntar('Recebeu o pagamento?', 'Vou marcar ' + dias(ks.length) + ', somando ' + BRL.format(tot) + ', como recebido' + (ks.length === 1 ? '' : 's') + '. Dá para desfazer logo depois.', 'Sim, marcar como recebido', pagarTudo);
+}
+
+const lerValor = s => {
+  s = String(s).replace(/[^\d.,]/g, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  const n = parseFloat(s);
+  return Number.isFinite(n) ? Math.round(n * 100) / 100 : NaN;
+};
+
+function salvarValores(ev) {
+  ev.preventDefault();
+  const d = lerValor($('vDia').value), h = lerValor($('vHe').value);
+  if (!(d > 0) || !(h >= 0)) { $('nVal').textContent = 'Confira os valores: use números, como 150 ou 150,50.'; return; }
+  const velho = cfg;
+  cfg = {diaria: d, he: h};
+  if (!gravar()) { cfg = velho; return; }
+  taxa();
+  $('nVal').textContent = 'Valores salvos. Valem para os próximos dias que você registrar.';
+}
+
+async function fazerBackup() {
+  const nome = 'minhas-diarias-backup-' + hojeK() + '.txt';
+  const texto = JSON.stringify({app: 'minhas-diarias', versao: 1, exportado: new Date().toISOString(), cfg: cfg, registros: regs});
+  try {
+    const arq = new File([texto], nome, {type: 'text/plain'});
+    if (navigator.canShare && navigator.canShare({files: [arq]})) {
+      await navigator.share({files: [arq], title: 'Backup Minhas diárias'});
+      $('nBk').textContent = 'Backup enviado. Guarde o arquivo num lugar seguro, como o WhatsApp, o e-mail ou o Drive.';
+      return;
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const url = URL.createObjectURL(new Blob([texto], {type: 'text/plain'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nome;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  $('nBk').textContent = 'Backup salvo nos downloads com o nome ' + nome + '.';
+}
+
+async function restaurar(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!f) return;
+  let dados = null;
+  try { dados = JSON.parse(await f.text()); } catch (e) { dados = null; }
+  if (!dados || dados.app !== 'minhas-diarias') { $('nBk').textContent = 'Esse arquivo não é um backup deste app.'; return; }
+  const novos = limpar(dados.registros);
+  perguntar('Restaurar backup?', 'Os ' + dias(Object.keys(regs).length) + ' deste celular serão trocados pelos ' + dias(Object.keys(novos).length) + ' do backup.', 'Sim, restaurar', () => {
+    const velhosR = regs, velhoC = cfg;
+    regs = novos;
+    if (dados.cfg && num(dados.cfg.diaria) > 0) cfg = {diaria: num(dados.cfg.diaria), he: num(dados.cfg.he)};
+    if (!gravar()) { regs = velhosR; cfg = velhoC; return; }
+    render();
+    taxa();
+    $('nBk').textContent = 'Backup restaurado.';
+    aviso('Backup restaurado.', () => { regs = velhosR; cfg = velhoC; gravar(); render(); taxa(); });
+  });
+}
+
+let pedidoInst = null, mostraInst = false;
+
+function aviso_inst() {
+  if (!mostraInst) { $('inst').hidden = true; return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  $('instTxt').textContent = pedidoInst
+    ? 'Instale o app para abrir direto da tela inicial, mesmo sem internet.'
+    : ios
+      ? 'Para usar sem internet, instale: toque em Compartilhar e depois em "Adicionar à Tela de Início".'
+      : 'Para usar sem internet, instale: toque nos três pontinhos ⋮ do navegador e em "Instalar app" ou "Adicionar à tela inicial".';
+  $('btnInst').hidden = !pedidoInst;
+  $('inst').hidden = false;
+}
+
+function instalar() {
+  const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  let oculto = false;
+  try { oculto = localStorage.getItem('minhas-diarias:aviso') === 'fechado'; } catch (e) {}
+  mostraInst = !standalone && !oculto;
+  aviso_inst();
+}
+
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInst = e; aviso_inst(); });
+window.addEventListener('appinstalled', () => { mostraInst = false; pedidoInst = null; aviso_inst(); });
+$('btnInst').addEventListener('click', async () => {
+  if (!pedidoInst) return;
+  const p = pedidoInst;
+  pedidoInst = null;
+  p.prompt();
+  try { await p.userChoice; } catch (e) {}
+  aviso_inst();
+});
+$('instX').addEventListener('click', () => {
+  mostraInst = false;
+  aviso_inst();
+  try { localStorage.setItem('minhas-diarias:aviso', 'fechado'); } catch (e) {}
+});
+
+$('grid').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) abrir(b.dataset.k); });
+$('lista').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) abrir(b.dataset.k); });
+$('prev').addEventListener('click', () => { if (--mes < 0) { mes = 11; ano--; } render(); });
+$('next').addEventListener('click', () => { if (++mes > 11) { mes = 0; ano++; } render(); });
+$('irHoje').addEventListener('click', () => { const t = new Date(); ano = t.getFullYear(); mes = t.getMonth(); render(); });
+$('btnHoje').addEventListener('click', () => { const t = new Date(); ano = t.getFullYear(); mes = t.getMonth(); render(); abrir(hojeK()); });
+$('btnPago').addEventListener('click', pedirPago);
+$('sMenos').addEventListener('click', () => { rasc.extra = Math.max(0, rasc.extra - 0.5); conta(); });
+$('sMais').addEventListener('click', () => { rasc.extra = Math.min(16, rasc.extra + 0.5); conta(); });
+$('sOk').addEventListener('click', salvar);
+$('sRem').addEventListener('click', remover);
+$('sFechar').addEventListener('click', fechar);
+$('cOk').addEventListener('click', () => { const f = acaoConf; fechar(); if (f) f(); });
+$('cNo').addEventListener('click', fechar);
+$('veu').addEventListener('click', fechar);
+$('tDes').addEventListener('click', () => {
+  const f = desfazer;
+  desfazer = null;
+  $('toast').classList.remove('on');
+  if (f) f();
+});
+$('fVal').addEventListener('submit', salvarValores);
+$('btnBk').addEventListener('click', fazerBackup);
+$('fBk').addEventListener('change', restaurar);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+window.addEventListener('storage', e => { if (e.key === CHAVE) { carregar(); render(); taxa(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+
+carregar();
+render();
+taxa();
+instalar();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
